@@ -110,7 +110,19 @@ log and checklist item 31 both depend on.
 
 `data/manifest.csv` has one row per test file: ID, file, category, what it
 tests, expected result, source. The expected result is written from the formal
-specification **before** the program runs. An expected answer is never changed
+specification **before** the program runs.
+
+Grammar files follow `docs/grammar-file-format.md`, which declares the reserved
+`eps` empty-string marker and the rule for undefined variables. Both are group
+decisions recorded in `docs/decision-log.md` and still need the instructor's
+confirmation.
+
+Two utilities keep the dataset honest:
+
+```bash
+python tools/organize_dataset.py --source data --dry-run   # every manifest row has its file
+python tools/generate_large_grammars.py                    # regenerate GRAM-L01 and GRAM-L02
+``` An expected answer is never changed
 because the program disagreed; the program is fixed, or the reason the
 specification was wrong is logged.
 

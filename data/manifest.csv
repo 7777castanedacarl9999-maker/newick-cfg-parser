@@ -71,29 +71,29 @@ COMP-05A,data/trees/comparison/COMP-05A.nwk,Comparison,Differing resolution (Tre
 COMP-05B,data/trees/comparison/COMP-05B.nwk,Comparison,Differing resolution (Tree B),Accept,Hand-written
 COMP-06A,data/trees/comparison/COMP-06A.nwk,Comparison,"Different lengths, same topology (Tree A)",Accept,Hand-written
 COMP-06B,data/trees/comparison/COMP-06B.nwk,Comparison,"Different lengths, same topology (Tree B)",Accept,Hand-written
-COMP-07A,data/trees/comparison/COMP-07A.nwk,Comparison,Identical (Tree A),Accept,Hand-written
-COMP-07B,data/trees/comparison/COMP-07B.nwk,Comparison,Identical (Tree B),Accept,Hand-written
-COMP-08A,data/trees/comparison/COMP-08A.nwk,Comparison,One swap (Tree A),Accept,Hand-written
-COMP-08B,data/trees/comparison/COMP-08B.nwk,Comparison,One swap (Tree B),Accept,Hand-written
-COMP-09A,data/trees/comparison/COMP-09A.nwk,Comparison,Different arrangement (Tree A),Accept,Hand-written
-COMP-09B,data/trees/comparison/COMP-09B.nwk,Comparison,Different arrangement (Tree B),Accept,Hand-written
-COMP-10A,data/trees/comparison/COMP-10A.nwk,Comparison,Different leaf sets (Tree A),Accept,Hand-written
-COMP-10B,data/trees/comparison/COMP-10B.nwk,Comparison,Different leaf sets (Tree B),Accept,Hand-written
-COMP-11A,data/trees/comparison/COMP-11A.nwk,Comparison,Differing resolution (Tree A),Accept,Hand-written
-COMP-11B,data/trees/comparison/COMP-11B.nwk,Comparison,Differing resolution (Tree B),Accept,Hand-written
-COMP-12A,data/trees/comparison/COMP-12A.nwk,Comparison,"Different lengths, same topology (Tree A)",Accept,Hand-written
-COMP-12B,data/trees/comparison/COMP-12B.nwk,Comparison,"Different lengths, same topology (Tree B)",Accept,Hand-written
+COMP-07A,data/trees/comparison/COMP-07A.nwk,Comparison,Subset leaf set (Tree A),Accept,Hand-written
+COMP-07B,data/trees/comparison/COMP-07B.nwk,Comparison,Subset leaf set (Tree B),Accept,Hand-written
+COMP-08A,data/trees/comparison/COMP-08A.nwk,Comparison,Partial leaf overlap (Tree A),Accept,Hand-written
+COMP-08B,data/trees/comparison/COMP-08B.nwk,Comparison,Partial leaf overlap (Tree B),Accept,Hand-written
+COMP-09A,data/trees/comparison/COMP-09A.nwk,Comparison,Relocated subtree (Tree A),Accept,Hand-written
+COMP-09B,data/trees/comparison/COMP-09B.nwk,Comparison,Relocated subtree (Tree B),Accept,Hand-written
+COMP-10A,data/trees/comparison/COMP-10A.nwk,Comparison,"No agreement, same leaves (A)",Accept,Hand-written
+COMP-10B,data/trees/comparison/COMP-10B.nwk,Comparison,"No agreement, same leaves (B)",Accept,Hand-written
+COMP-11A,data/trees/comparison/COMP-11A.nwk,Comparison,Internal labels differ (Tree A),Accept,Hand-written
+COMP-11B,data/trees/comparison/COMP-11B.nwk,Comparison,Internal labels differ (Tree B),Accept,Hand-written
+COMP-12A,data/trees/comparison/COMP-12A.nwk,Comparison,Balanced vs caterpillar (A),Accept,Hand-written
+COMP-12B,data/trees/comparison/COMP-12B.nwk,Comparison,Balanced vs caterpillar (B),Accept,Hand-written
 GRAM-V01,data/grammars/GRAM-V01.txt,Valid CFG,Simple valid grammar,Accept,Hand-written
 GRAM-V02,data/grammars/GRAM-V02.txt,Valid CFG,Tiny balanced parens,Accept,Hand-written
-GRAM-V03,data/grammars/GRAM-V03.txt,Valid CFG,Newick subset mock,Accept,Hand-written
+GRAM-V03,data/grammars/GRAM-V03.txt,Valid CFG,"Newick subset mock, complete",Accept,Hand-written
 GRAM-I01,data/grammars/GRAM-I01.txt,Invalid CFG,Missing ->,Reject,Hand-written
 GRAM-I02,data/grammars/GRAM-I02.txt,Invalid CFG,Empty file,Reject,Hand-written
 GRAM-I03,data/grammars/GRAM-I03.txt,Invalid CFG,Empty alternative,Reject,Hand-written
 GRAM-I04,data/grammars/GRAM-I04.txt,Invalid CFG,No rules for A,Reject,Hand-written
 GRAM-I05,data/grammars/GRAM-I05.txt,Invalid CFG,Stray symbols,Reject,Hand-written
-GRAM-E01,data/grammars/GRAM-E01.txt,Epsilon,One nullable variable,Accept,Hand-written
-GRAM-E02,data/grammars/GRAM-E02.txt,Epsilon,Chained nullable,Accept,Hand-written
-GRAM-E03,data/grammars/GRAM-E03.txt,Epsilon,All nullable,Accept,Hand-written
+GRAM-E01,data/grammars/GRAM-E01.txt,Epsilon,One nullable variable (eps),Accept,Hand-written
+GRAM-E02,data/grammars/GRAM-E02.txt,Epsilon,Chained nullable (eps),Accept,Hand-written
+GRAM-E03,data/grammars/GRAM-E03.txt,Epsilon,All nullable (eps),Accept,Hand-written
 GRAM-U01,data/grammars/GRAM-U01.txt,Unit-prod,Single chain,Accept,Hand-written
 GRAM-U02,data/grammars/GRAM-U02.txt,Unit-prod,Cycle,Accept,Hand-written
 GRAM-S01,data/grammars/GRAM-S01.txt,Useless,Unreachable variable,Accept,Hand-written
@@ -106,5 +106,7 @@ GRAM-F02,data/grammars/GRAM-F02.txt,CNF Check,Invalid CNF,Reject,Hand-written
 GRAM-F03,data/grammars/GRAM-F03.txt,GNF Check,Valid GNF,Accept,Hand-written
 GRAM-F04,data/grammars/GRAM-F04.txt,GNF Check,Invalid GNF,Reject,Hand-written
 GRAM-P01,data/grammars/GRAM-P01.txt,PDA,Deep stack test,Accept,Hand-written
-GRAM-P02,data/grammars/GRAM-P02.txt,PDA,Eps transitions,Accept,Hand-written
+GRAM-P02,data/grammars/GRAM-P02.txt,PDA,Eps transitions via nullable A,Accept,Hand-written
 GRAM-P03,data/grammars/GRAM-P03.txt,PDA,NPDA branching,Accept,Hand-written
+GRAM-L01,data/grammars/GRAM-L01.txt,Large grammar,"120 productions, already CNF",Accept,Generated (tools/generate_large_grammars.py)
+GRAM-L02,data/grammars/GRAM-L02.txt,Large grammar,"150 productions, mixed RHS",Accept,Generated (tools/generate_large_grammars.py)

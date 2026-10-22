@@ -1,0 +1,150 @@
+S -> V11 V17 V21 a
+S -> V21 b V21
+S -> V22 V17 c a
+S -> V23
+S -> c
+S -> c
+V01 -> V05 V04
+V01 -> V08
+V01 -> V20
+V01 -> a
+V01 -> c
+V01 -> d V06 a d
+V02 -> a V19
+V02 -> a b
+V02 -> b
+V03 -> V01
+V03 -> V07 b V22 a
+V03 -> V13
+V03 -> c
+V03 -> c
+V03 -> eps
+V04 -> V05 a V20 c
+V04 -> V15 V14 c d
+V04 -> V21
+V04 -> a b V24
+V04 -> b
+V05 -> V08 V17
+V05 -> V17 c V24 V14
+V05 -> c
+V06 -> V01
+V06 -> V02 V11 a
+V06 -> V03
+V06 -> V13 b a d
+V06 -> V23 V04
+V06 -> a
+V06 -> a
+V06 -> b V21 V14 V11
+V06 -> b V23 V23 V24
+V06 -> c V18 V18
+V06 -> c a c
+V06 -> eps
+V07 -> S
+V07 -> S V22
+V07 -> V03 V16 V05
+V07 -> V04
+V07 -> V05 a S c
+V07 -> V23
+V07 -> d
+V08 -> V01
+V08 -> V01 d
+V08 -> V05
+V08 -> V06
+V08 -> V12 V16 V18
+V08 -> V18
+V08 -> V22 a a
+V08 -> V24 c b
+V08 -> a
+V08 -> a V15 V12 b
+V08 -> b V23
+V08 -> d V09 c
+V09 -> V05 a V22
+V09 -> V06 V20 V22
+V09 -> V10
+V09 -> V14
+V09 -> V16
+V09 -> V19
+V09 -> V24 V10 S c
+V09 -> c V09 V02 c
+V09 -> d
+V09 -> d
+V10 -> V24
+V10 -> a b
+V10 -> b
+V10 -> b
+V10 -> c d V09
+V10 -> d V06
+V10 -> eps
+V11 -> V01
+V11 -> V03 a
+V11 -> V05
+V11 -> V22 V16
+V11 -> V23
+V11 -> c
+V11 -> d
+V11 -> eps
+V12 -> V02 V04 a V01
+V12 -> V03 V08 c V18
+V12 -> c
+V12 -> c
+V12 -> c b V13
+V12 -> d V07 V11 V10
+V12 -> eps
+V13 -> V09
+V13 -> V15 V20 d V23
+V13 -> V19
+V13 -> c
+V13 -> d V19 b c
+V14 -> V01
+V14 -> V02 c V03 V17
+V14 -> V09 V07 c b
+V14 -> V10 c
+V14 -> V15 V15 V13 V02
+V14 -> V21 V22 V21
+V14 -> V23
+V14 -> b b
+V14 -> c
+V15 -> V02 d
+V15 -> V07 b
+V15 -> V17 b V08 d
+V15 -> a d
+V15 -> c
+V16 -> V09
+V16 -> a
+V16 -> a V04 b
+V16 -> a V08 V04
+V17 -> b V16 d
+V17 -> d
+V18 -> V03 c V10 b
+V18 -> V16
+V18 -> a
+V18 -> eps
+V19 -> V18
+V19 -> V22 V10
+V19 -> b
+V19 -> c V22 c V14
+V20 -> V01 V07
+V20 -> V22
+V20 -> b V02 V07 V11
+V20 -> d
+V20 -> eps
+V21 -> V24 V12 d
+V21 -> c V07 V06
+V21 -> d
+V22 -> V17 c V10 a
+V22 -> b
+V22 -> d b V17 d
+V22 -> eps
+V23 -> V03 V21 V19 V18
+V23 -> V09
+V23 -> V09 V20 V16
+V23 -> V12 c V22
+V23 -> a V18 c V19
+V23 -> c
+V23 -> d V21 V20
+V24 -> V01 V16 V05
+V24 -> V04
+V24 -> V18
+V24 -> a
+V24 -> b V04 V01 b
+V24 -> b a c

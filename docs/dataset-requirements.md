@@ -12,7 +12,7 @@ its own.
 | Valid, boundary trees | 5 | 5 | 5 |
 | Invalid trees (6 error types × 5) | 30 | 30 | 30 |
 | Real-world samples | 2–3 | 2–3 | **0 — still needed** |
-| Grammar test files | ~25 | ~25 | 25 |
+| Grammar test files | ~25 | ~25 | 27 (25 + 2 large) |
 | Performance trees (generated) | a few | 15 | 15 |
 | Comparison pairs | — | 12 pairs (24 files) | 24 |
 
@@ -51,6 +51,9 @@ tests stay in the record.
 
 A finite set of tested strings is supporting evidence, not proof of equivalence.
 The paper must say so.
+
+Grammar files follow the conventions in `grammar-file-format.md`, including the
+reserved `eps` marker for the empty string.
 
 ## Where to get real Newick samples
 

@@ -1,2 +1,8 @@
 S -> Tree
-Tree -> ( BranchSet ) | Leaf
+Tree -> ( BranchSet ) InternalName | Leaf
+BranchSet -> Branch | Branch , BranchSet
+Branch -> Tree Length
+InternalName -> Name | eps
+Leaf -> Name
+Name -> a | b | c
+Length -> : d | eps
