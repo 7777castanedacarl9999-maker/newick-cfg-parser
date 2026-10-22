@@ -31,6 +31,16 @@ TREE_CATEGORIES = {
     "Valid, normal", "Valid, boundary", "Invalid", "Performance", "Comparison",
 }
 
+# Categories whose expected result is NOT "does this file load as a grammar".
+# A CNF Check case marked Reject is a perfectly well-formed grammar that is
+# not in Chomsky Normal Form; the question is put to the form verifier, not
+# to the loader. Routing these to load_grammar would mark GRAM-F02 and
+# GRAM-F04 as failures when the loader is behaving correctly.
+FORM_CATEGORIES = {
+    "CNF Check": ("src.cnf", "is_chomsky_normal_form"),
+    "GNF Check": ("src.gnf", "is_greibach_normal_form"),
+}
+
 
 def load_parser():
     """Return a callable(text) -> bool, or None if the parser is not built yet.
@@ -88,6 +98,26 @@ def load_grammar_loader():
     return None
 
 
+def load_form_checker(category: str):
+    """Return a callable(path) -> bool for a normal-form category, or None.
+
+    The checker loads the grammar and asks whether it satisfies the form.
+    A file that is not a valid grammar at all is a failure of the test, not
+    a negative answer, so the exception is allowed to propagate.
+    """
+    module_name, function_name = FORM_CATEGORIES[category]
+    sys.path.insert(0, str(REPO_ROOT))
+    try:
+        mod = importlib.import_module(module_name)
+        check = getattr(mod, function_name)
+        grammar_mod = importlib.import_module("src.grammar")
+        loader = getattr(grammar_mod, "load_grammar")
+    except Exception:
+        return None
+
+    return lambda path: bool(check(loader(path)))
+
+
 def read_manifest() -> list[dict[str, str]]:
     with MANIFEST.open(newline="", encoding="utf-8") as fh:
         return list(csv.DictReader(fh))
@@ -137,7 +167,12 @@ def main() -> int:
             continue
 
         is_tree = row["Category"] in TREE_CATEGORIES
-        runner = parse if is_tree else load_grammar
+        if is_tree:
+            runner = parse
+        elif row["Category"] in FORM_CATEGORIES:
+            runner = load_form_checker(row["Category"])
+        else:
+            runner = load_grammar
 
         if runner is None:
             skipped += 1
@@ -171,7 +206,7 @@ def main() -> int:
         records.append({
             "Test ID": test_id,
             "Requirement or objective": row["What it tests"],
-            "Module tested": "parser.py" if is_tree else "grammar.py",
+            "Module tested": "parser.py" if is_tree else FORM_CATEGORIES.get(row["Category"], ("grammar.py",))[0],
             "Formal model": "CFG",
             "Input grammar or machine": "newick.txt" if is_tree else path.name,
             "Input string or token stream": row["File"],
