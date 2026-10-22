@@ -1,0 +1,8 @@
+Tree -> Branch ;
+Branch -> Subtree Length
+Subtree -> Internal | Leaf
+Internal -> ( BranchSet ) OptName
+Leaf -> name
+BranchSet -> Branch | Branch , BranchSet
+OptName -> name | eps
+Length -> : number | eps

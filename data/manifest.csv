@@ -1,4 +1,5 @@
 ID,File,Category,What it tests,Expected Result,Source
+GRAM-NWK,data/grammars/newick.txt,Project grammar,The Newick grammar the parser implements,Accept,Derived from the 45 hand-written trees
 TREE-V01,data/trees/valid/TREE-V01.nwk,"Valid, normal",Basic topology and lengths,Accept,Hand-written
 TREE-V02,data/trees/valid/TREE-V02.nwk,"Valid, normal",Basic topology and lengths,Accept,Hand-written
 TREE-V03,data/trees/valid/TREE-V03.nwk,"Valid, normal",Basic topology and lengths,Accept,Hand-written
