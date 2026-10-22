@@ -1,0 +1,110 @@
+ID,File,Category,What it tests,Expected Result,Source
+TREE-V01,data/trees/valid/TREE-V01.nwk,"Valid, normal",Basic topology and lengths,Accept,Hand-written
+TREE-V02,data/trees/valid/TREE-V02.nwk,"Valid, normal",Basic topology and lengths,Accept,Hand-written
+TREE-V03,data/trees/valid/TREE-V03.nwk,"Valid, normal",Basic topology and lengths,Accept,Hand-written
+TREE-V04,data/trees/valid/TREE-V04.nwk,"Valid, normal",Basic topology and lengths,Accept,Hand-written
+TREE-V05,data/trees/valid/TREE-V05.nwk,"Valid, normal",Basic topology and lengths,Accept,Hand-written
+TREE-V06,data/trees/valid/TREE-V06.nwk,"Valid, normal",Basic topology and lengths,Accept,Hand-written
+TREE-V07,data/trees/valid/TREE-V07.nwk,"Valid, normal",Basic topology and lengths,Accept,Hand-written
+TREE-V08,data/trees/valid/TREE-V08.nwk,"Valid, normal",Basic topology and lengths,Accept,Hand-written
+TREE-V09,data/trees/valid/TREE-V09.nwk,"Valid, normal",Basic topology and lengths,Accept,Hand-written
+TREE-V10,data/trees/valid/TREE-V10.nwk,"Valid, normal",Basic topology and lengths,Accept,Hand-written
+TREE-B01,data/trees/boundary/TREE-B01.nwk,"Valid, boundary",Single leaf,Accept,Hand-written
+TREE-B02,data/trees/boundary/TREE-B02.nwk,"Valid, boundary",Single-child node,Accept,Hand-written
+TREE-B03,data/trees/boundary/TREE-B03.nwk,"Valid, boundary",50 levels nesting,Accept,Hand-written
+TREE-B04,data/trees/boundary/TREE-B04.nwk,"Valid, boundary",Very long label,Accept,Hand-written
+TREE-B05,data/trees/boundary/TREE-B05.nwk,"Valid, boundary",20-leaf polytomy,Accept,Hand-written
+TREE-I01,data/trees/invalid/TREE-I01.nwk,Invalid,missing ) at end,Reject,Hand-written
+TREE-I02,data/trees/invalid/TREE-I02.nwk,Invalid,missing ) in middle,Reject,Hand-written
+TREE-I03,data/trees/invalid/TREE-I03.nwk,Invalid,extra ),Reject,Hand-written
+TREE-I04,data/trees/invalid/TREE-I04.nwk,Invalid,missing (,Reject,Hand-written
+TREE-I05,data/trees/invalid/TREE-I05.nwk,Invalid,inverted parens,Reject,Hand-written
+TREE-I06,data/trees/invalid/TREE-I06.nwk,Invalid,no ;,Reject,Hand-written
+TREE-I07,data/trees/invalid/TREE-I07.nwk,Invalid,; in wrong place,Reject,Hand-written
+TREE-I08,data/trees/invalid/TREE-I08.nwk,Invalid,empty string,Reject,Hand-written
+TREE-I09,data/trees/invalid/TREE-I09.nwk,Invalid,"only (A,B) newline",Reject,Hand-written
+TREE-I10,data/trees/invalid/TREE-I10.nwk,Invalid,; doubled,Reject,Hand-written
+TREE-I11,data/trees/invalid/TREE-I11.nwk,Invalid,A:x,Reject,Hand-written
+TREE-I12,data/trees/invalid/TREE-I12.nwk,Invalid,A:,Reject,Hand-written
+TREE-I13,data/trees/invalid/TREE-I13.nwk,Invalid,A:-1,Reject,Hand-written
+TREE-I14,data/trees/invalid/TREE-I14.nwk,Invalid,A:1e-5,Reject,Hand-written
+TREE-I15,data/trees/invalid/TREE-I15.nwk,Invalid,A:1.2.3,Reject,Hand-written
+TREE-I16,data/trees/invalid/TREE-I16.nwk,Invalid,"(A,,B)",Reject,Hand-written
+TREE-I17,data/trees/invalid/TREE-I17.nwk,Invalid,"(,A)",Reject,Hand-written
+TREE-I18,data/trees/invalid/TREE-I18.nwk,Invalid,"(A,)",Reject,Hand-written
+TREE-I19,data/trees/invalid/TREE-I19.nwk,Invalid,"(,)",Reject,Hand-written
+TREE-I20,data/trees/invalid/TREE-I20.nwk,Invalid,(),Reject,Hand-written
+TREE-I21,data/trees/invalid/TREE-I21.nwk,Invalid,A;B,Reject,Hand-written
+TREE-I22,data/trees/invalid/TREE-I22.nwk,Invalid,"(A,B);C;",Reject,Hand-written
+TREE-I23,data/trees/invalid/TREE-I23.nwk,Invalid,A;;,Reject,Hand-written
+TREE-I24,data/trees/invalid/TREE-I24.nwk,Invalid,A; X,Reject,Hand-written
+TREE-I25,data/trees/invalid/TREE-I25.nwk,Invalid,"(A,B);)",Reject,Hand-written
+TREE-I26,data/trees/invalid/TREE-I26.nwk,Invalid,space in label,Reject,Hand-written
+TREE-I27,data/trees/invalid/TREE-I27.nwk,Invalid,hash symbol,Reject,Hand-written
+TREE-I28,data/trees/invalid/TREE-I28.nwk,Invalid,at symbol,Reject,Hand-written
+TREE-I29,data/trees/invalid/TREE-I29.nwk,Invalid,quoted label,Reject,Hand-written
+TREE-I30,data/trees/invalid/TREE-I30.nwk,Invalid,bracketed comment,Reject,Hand-written
+TREE-G-BAL-10,data/trees/generated/TREE-G-BAL-10.nwk,Performance,Balanced 10,Accept,Generator
+TREE-G-CAT-10,data/trees/generated/TREE-G-CAT-10.nwk,Performance,Caterpillar 10,Accept,Generator
+TREE-G-POLY-10,data/trees/generated/TREE-G-POLY-10.nwk,Performance,Polytomy 10,Accept,Generator
+TREE-G-BAL-100,data/trees/generated/TREE-G-BAL-100.nwk,Performance,Balanced 100,Accept,Generator
+TREE-G-CAT-100,data/trees/generated/TREE-G-CAT-100.nwk,Performance,Caterpillar 100,Accept,Generator
+TREE-G-POLY-100,data/trees/generated/TREE-G-POLY-100.nwk,Performance,Polytomy 100,Accept,Generator
+TREE-G-BAL-1000,data/trees/generated/TREE-G-BAL-1000.nwk,Performance,Balanced 1000,Accept,Generator
+TREE-G-CAT-1000,data/trees/generated/TREE-G-CAT-1000.nwk,Performance,Caterpillar 1000,Accept,Generator
+TREE-G-POLY-1000,data/trees/generated/TREE-G-POLY-1000.nwk,Performance,Polytomy 1000,Accept,Generator
+TREE-G-BAL-5000,data/trees/generated/TREE-G-BAL-5000.nwk,Performance,Balanced 5000,Accept,Generator
+TREE-G-CAT-5000,data/trees/generated/TREE-G-CAT-5000.nwk,Performance,Caterpillar 5000,Accept,Generator
+TREE-G-POLY-5000,data/trees/generated/TREE-G-POLY-5000.nwk,Performance,Polytomy 5000,Accept,Generator
+TREE-G-BAL-10000,data/trees/generated/TREE-G-BAL-10000.nwk,Performance,Balanced 10000,Accept,Generator
+TREE-G-CAT-10000,data/trees/generated/TREE-G-CAT-10000.nwk,Performance,Caterpillar 10000,Accept,Generator
+TREE-G-POLY-10000,data/trees/generated/TREE-G-POLY-10000.nwk,Performance,Polytomy 10000,Accept,Generator
+COMP-01A,data/trees/comparison/COMP-01A.nwk,Comparison,Identical (Tree A),Accept,Hand-written
+COMP-01B,data/trees/comparison/COMP-01B.nwk,Comparison,Identical (Tree B),Accept,Hand-written
+COMP-02A,data/trees/comparison/COMP-02A.nwk,Comparison,One swap (Tree A),Accept,Hand-written
+COMP-02B,data/trees/comparison/COMP-02B.nwk,Comparison,One swap (Tree B),Accept,Hand-written
+COMP-03A,data/trees/comparison/COMP-03A.nwk,Comparison,Different arrangement (Tree A),Accept,Hand-written
+COMP-03B,data/trees/comparison/COMP-03B.nwk,Comparison,Different arrangement (Tree B),Accept,Hand-written
+COMP-04A,data/trees/comparison/COMP-04A.nwk,Comparison,Different leaf sets (Tree A),Accept,Hand-written
+COMP-04B,data/trees/comparison/COMP-04B.nwk,Comparison,Different leaf sets (Tree B),Accept,Hand-written
+COMP-05A,data/trees/comparison/COMP-05A.nwk,Comparison,Differing resolution (Tree A),Accept,Hand-written
+COMP-05B,data/trees/comparison/COMP-05B.nwk,Comparison,Differing resolution (Tree B),Accept,Hand-written
+COMP-06A,data/trees/comparison/COMP-06A.nwk,Comparison,"Different lengths, same topology (Tree A)",Accept,Hand-written
+COMP-06B,data/trees/comparison/COMP-06B.nwk,Comparison,"Different lengths, same topology (Tree B)",Accept,Hand-written
+COMP-07A,data/trees/comparison/COMP-07A.nwk,Comparison,Identical (Tree A),Accept,Hand-written
+COMP-07B,data/trees/comparison/COMP-07B.nwk,Comparison,Identical (Tree B),Accept,Hand-written
+COMP-08A,data/trees/comparison/COMP-08A.nwk,Comparison,One swap (Tree A),Accept,Hand-written
+COMP-08B,data/trees/comparison/COMP-08B.nwk,Comparison,One swap (Tree B),Accept,Hand-written
+COMP-09A,data/trees/comparison/COMP-09A.nwk,Comparison,Different arrangement (Tree A),Accept,Hand-written
+COMP-09B,data/trees/comparison/COMP-09B.nwk,Comparison,Different arrangement (Tree B),Accept,Hand-written
+COMP-10A,data/trees/comparison/COMP-10A.nwk,Comparison,Different leaf sets (Tree A),Accept,Hand-written
+COMP-10B,data/trees/comparison/COMP-10B.nwk,Comparison,Different leaf sets (Tree B),Accept,Hand-written
+COMP-11A,data/trees/comparison/COMP-11A.nwk,Comparison,Differing resolution (Tree A),Accept,Hand-written
+COMP-11B,data/trees/comparison/COMP-11B.nwk,Comparison,Differing resolution (Tree B),Accept,Hand-written
+COMP-12A,data/trees/comparison/COMP-12A.nwk,Comparison,"Different lengths, same topology (Tree A)",Accept,Hand-written
+COMP-12B,data/trees/comparison/COMP-12B.nwk,Comparison,"Different lengths, same topology (Tree B)",Accept,Hand-written
+GRAM-V01,data/grammars/GRAM-V01.txt,Valid CFG,Simple valid grammar,Accept,Hand-written
+GRAM-V02,data/grammars/GRAM-V02.txt,Valid CFG,Tiny balanced parens,Accept,Hand-written
+GRAM-V03,data/grammars/GRAM-V03.txt,Valid CFG,Newick subset mock,Accept,Hand-written
+GRAM-I01,data/grammars/GRAM-I01.txt,Invalid CFG,Missing ->,Reject,Hand-written
+GRAM-I02,data/grammars/GRAM-I02.txt,Invalid CFG,Empty file,Reject,Hand-written
+GRAM-I03,data/grammars/GRAM-I03.txt,Invalid CFG,Empty alternative,Reject,Hand-written
+GRAM-I04,data/grammars/GRAM-I04.txt,Invalid CFG,No rules for A,Reject,Hand-written
+GRAM-I05,data/grammars/GRAM-I05.txt,Invalid CFG,Stray symbols,Reject,Hand-written
+GRAM-E01,data/grammars/GRAM-E01.txt,Epsilon,One nullable variable,Accept,Hand-written
+GRAM-E02,data/grammars/GRAM-E02.txt,Epsilon,Chained nullable,Accept,Hand-written
+GRAM-E03,data/grammars/GRAM-E03.txt,Epsilon,All nullable,Accept,Hand-written
+GRAM-U01,data/grammars/GRAM-U01.txt,Unit-prod,Single chain,Accept,Hand-written
+GRAM-U02,data/grammars/GRAM-U02.txt,Unit-prod,Cycle,Accept,Hand-written
+GRAM-S01,data/grammars/GRAM-S01.txt,Useless,Unreachable variable,Accept,Hand-written
+GRAM-S02,data/grammars/GRAM-S02.txt,Useless,Non-generating variable,Accept,Hand-written
+GRAM-S03,data/grammars/GRAM-S03.txt,Useless,Both useless types,Accept,Hand-written
+GRAM-A01,data/grammars/GRAM-A01.txt,Ambiguity,Ambiguous polytomy,Accept,Hand-written
+GRAM-A02,data/grammars/GRAM-A02.txt,Ambiguity,Right-recursive fix,Accept,Hand-written
+GRAM-F01,data/grammars/GRAM-F01.txt,CNF Check,Valid CNF,Accept,Hand-written
+GRAM-F02,data/grammars/GRAM-F02.txt,CNF Check,Invalid CNF,Reject,Hand-written
+GRAM-F03,data/grammars/GRAM-F03.txt,GNF Check,Valid GNF,Accept,Hand-written
+GRAM-F04,data/grammars/GRAM-F04.txt,GNF Check,Invalid GNF,Reject,Hand-written
+GRAM-P01,data/grammars/GRAM-P01.txt,PDA,Deep stack test,Accept,Hand-written
+GRAM-P02,data/grammars/GRAM-P02.txt,PDA,Eps transitions,Accept,Hand-written
+GRAM-P03,data/grammars/GRAM-P03.txt,PDA,NPDA branching,Accept,Hand-written

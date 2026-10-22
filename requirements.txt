@@ -1,0 +1,7 @@
+# The core algorithms (DFA, NFA, grammar, PDA, parsing) use the standard
+# library only. The project guidelines forbid using a library for that logic.
+#
+# Add here ONLY packages used for plotting, timing or report generation,
+# and pin the version. Example:
+#
+# matplotlib==3.9.2   # performance charts in Chapter 4 only
