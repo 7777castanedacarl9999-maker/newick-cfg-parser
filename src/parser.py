@@ -311,8 +311,29 @@ class Parser:
         return value
 
 
-def _parse_tokens(tokens: list[Token]) -> Node:
-    return Parser(tokens).tree()
+def _parse_tokens(tokens: list[Token]) -> tuple[Node, "Parser"]:
+    parser = Parser(tokens)
+    return parser.tree(), parser
+
+
+def parse_detailed(text: str) -> tuple[Node, "Parser"]:
+    """Parse and return both the tree and the parser that built it.
+
+    The parser carries the step count and maximum recursion depth, which are
+    reported as measurements. Anything needing those must come through here
+    rather than driving a Parser directly, because the deep-stack handling
+    described under `parse` lives in this path: a caterpillar of 10,000
+    leaves parses here and raises RecursionError if a Parser is driven by
+    hand.
+    """
+    tokens = tokenize(text)
+    if not tokens:
+        raise SyntaxError_(0, None, ["a tree"], "Tree -> Branch ;")
+
+    needed = 8 * len(tokens) + 1000
+    if needed <= sys.getrecursionlimit():
+        return _parse_tokens(tokens)
+    return _parse_on_deep_stack(tokens, needed)
 
 
 def parse(text: str) -> Node:
@@ -331,23 +352,14 @@ def parse(text: str) -> Node:
     them. The depth actually reached is recorded as Parser.max_depth and is
     reported as a measurement, not hidden.
     """
-    tokens = tokenize(text)
-    if not tokens:
-        raise SyntaxError_(0, None, ["a tree"], "Tree -> Branch ;")
-
-    # Four frames per token is a safe over-estimate: the deepest chain for one
-    # token is Tree -> Branch -> Subtree -> Internal -> BranchSet -> Branch.
-    needed = 8 * len(tokens) + 1000
-
-    if needed <= sys.getrecursionlimit():
-        return _parse_tokens(tokens)
-
-    return _parse_on_deep_stack(tokens, needed)
+    return parse_detailed(text)[0]
 
 
-def _parse_on_deep_stack(tokens: list[Token], needed: int) -> Node:
+def _parse_on_deep_stack(
+    tokens: list[Token], needed: int
+) -> tuple[Node, "Parser"]:
     """Parse on a thread with a large stack, restoring the limit afterwards."""
-    result: list[Node] = []
+    result: list[tuple[Node, "Parser"]] = []
     error: list[BaseException] = []
 
     def run() -> None:
@@ -390,7 +402,7 @@ def is_valid(text: str) -> bool:
 def explain(text: str) -> str:
     """Parse and describe the outcome, for the paper's screenshots."""
     try:
-        node = parse(text)
+        node, parser = parse_detailed(text)
     except LexicalError as exc:
         return f"REJECTED (lexical analyser)\n  {exc}"
     except SyntaxError_ as exc:
@@ -402,8 +414,7 @@ def explain(text: str) -> str:
             f"  expected   : {' or '.join(exc.expected)}\n"
             f"  production : {exc.production}"
         )
-    parser = Parser(tokenize(text))
-    parser.tree()
+    _, parser = parse_detailed(text)
     return (
         f"ACCEPTED\n"
         f"  leaves     : {len(node.leaf_labels())}\n"

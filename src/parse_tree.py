@@ -15,8 +15,8 @@ the specification: each internal node carries the production applied there.
 
 from __future__ import annotations
 
-from src.parser import Node, Parser, parse
 from src.lexer import tokenize
+from src.parser import Node, parse, parse_detailed
 
 
 def indented(node: Node) -> str:
@@ -59,8 +59,7 @@ def grammar_tree(node: Node) -> str:
 def measures(text: str) -> dict:
     """The quantities Chapter IV reports about a parse."""
     tokens = tokenize(text)
-    parser = Parser(tokens)
-    node = parser.tree()
+    node, parser = parse_detailed(text)
     return {
         "input length": len(text.strip()),
         "tokens": len(tokens),
