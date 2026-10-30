@@ -7,7 +7,7 @@ needs an entry below.
 
 | Date | Decision | Reason | Approved by | Affects |
 | --- | --- | --- | --- | --- |
-| 2026-09-?? | Leaves must have a name | Removes an ambiguity in the Leaf rule | — | `grammar.py`, all invalid trees of the empty-branch type |
+| September 2026 (day not recorded) | Leaves must have a name | Removes an ambiguity in the Leaf rule | — | `grammar.py`, all invalid trees of the empty-branch type |
 | 2026-10-22 | `eps` is the reserved empty-string marker | `A -> e` could mean ε or the terminal `e` | **Needs instructor confirmation** | `GRAM-E01`–`E03`, `GRAM-P02`, `GRAM-V03`, `GRAM-L02`, `grammar.py` |
 | 2026-10-22 | An undefined variable makes a grammar invalid; a defined but useless one does not | `GRAM-I04` rejects, `GRAM-S01`/`S02` accept — the rule separates them | **Needs instructor confirmation** | `grammar.py`, `GRAM-A01`/`A02`/`F02`/`F03`/`F04`/`V03` |
 |  |  |  |  |  |

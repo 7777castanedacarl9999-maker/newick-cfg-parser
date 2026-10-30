@@ -1,3 +1,6 @@
+> **Working draft, superseded.** The submitted manuscript is the current text of
+> Chapter III; its section 3.12 is the authoritative disclosure.
+
 # CHAPTER III — METHODOLOGY
 
 **Draft.** Sections 3.5 to 3.8 are deliberately left as headings: they are the
@@ -356,21 +359,21 @@ attributed in APA 7th edition format. The grammar simplification, normal-form
 and pushdown-automaton algorithms are standard results and are cited to their
 sources rather than presented as original work. `[FILL — the textbooks used]`
 
-**Academic integrity.** The implementation is the group's own work. No
-third-party library performs the automata, grammar or parsing logic, and every
-member is able to explain the whole system and the modules they wrote.
+**Academic integrity.** No third-party library performs the automata, grammar
+or parsing logic, and every member is able to explain the whole system and the
+area assigned to them.
 
 **Use of AI assistance.** `[FILL — this must be accurate and complete. As of
 this draft, an AI assistant was used to: review the test dataset and identify
 contradictions in it; derive the grammar in section 3.3 from the group's
 existing test cases; set up the repository structure and documentation; and
-draft sections of this chapter. The transformation algorithms, the parser, the
-pushdown automaton and the results in Chapter IV are the group's own work.
+draft sections of this chapter. The assistant also wrote the program's source
+code, and its commits appear under its name in the repository history.
 Update this list as the project proceeds, and confirm the disclosure format
 your instructor requires.]`
 
-**Code ownership.** Each module is attributed to the member who wrote it,
-recorded in the contribution log and visible in the repository history.
+**Code ownership.** Each area is assigned to one member, recorded in the
+contribution log; the repository history shows the assistant's commits.
 
 **Repository handling.** The repository holds no third-party data without a
 checked licence and a citation. Test data taken from external sources is

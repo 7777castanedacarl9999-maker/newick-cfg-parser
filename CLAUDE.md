@@ -21,7 +21,7 @@ These come from the course guidelines and are not negotiable:
    oral examination on the modules they own. Explaining an algorithm, reviewing
    code, finding a bug, suggesting a test — all useful. Writing a module for
    them is not: it leaves them defending code they have never reasoned through,
-   and the paper's section 3.12 states the implementation is their own work.
+   and the paper's section 3.12 discloses the code the assistant wrote.
 3. **Expected test results are never edited to make a test pass.** They are
    derived from the specification before the program runs and recorded in
    `data/manifest.csv`. On a disagreement, fix the program, or amend the
@@ -78,7 +78,7 @@ docs/                 grammar derivation, decision log, chapter drafts
 
 ## Modules and owners
 
-Only the owner writes their module. `src/` is currently empty.
+`src/` holds all modules below. The commit history shows they were written with Claude; see README section 8 and `docs/contribution-log.md`.
 
 | File | Does | Owner |
 | --- | --- | --- |
