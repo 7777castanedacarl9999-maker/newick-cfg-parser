@@ -58,7 +58,7 @@ newick-cfg-parser/
 
 ## 4. How to run
 
-Fill these in as each module lands. Every command must work from a clean clone
+Every command must work from a clean clone
 with no personal file paths.
 
 ```bash
