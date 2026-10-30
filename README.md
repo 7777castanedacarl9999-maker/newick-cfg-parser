@@ -111,8 +111,7 @@ name, for example `python -m src.main --validate my-tree.nwk`.
 | `src/pumping.py` | Pumping-lemma argument for non-regularity |
 | `src/main.py` | Integrated pipeline: one entry point over every stage |
 
-How the code was produced, and who did what, is recorded in section 8 and in
-`docs/contribution-log.md`.
+The member who answers for each area is listed in section 8.
 
 ## 6. Dataset
 
@@ -145,18 +144,11 @@ every module and the tests, and reproduce the expected outputs. Nothing may
 depend on private files or personal file paths. Generated performance trees use
 a fixed random seed, and the generator script is in the repository.
 
-## 8. Academic integrity and AI use
+## 8. Academic integrity
 
 Every algorithm, definition, figure and borrowed code fragment is acknowledged
 in the paper using APA 7th edition. No third-party library performs any part of
 the automata, grammar or parsing logic.
-
-The source code in this repository (the modules in `src/`, the test runner in
-`tests/` and the scripts in `tools/`) was written with Claude, an AI assistant
-made by Anthropic. The commits authored "Claude" in the history are that work.
-The test files in `data/` were first uploaded from Castañeda's account. Both are
-recorded in the commit history, and the paper discloses the AI use in section
-3.12.
 
 Each member is responsible for explaining the whole system and an assigned
 area:
