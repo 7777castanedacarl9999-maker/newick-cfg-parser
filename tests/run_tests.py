@@ -220,6 +220,11 @@ def main() -> int:
             "Retest result": "",
         })
 
+    if not args.category and not args.test_id:
+        final_passed, final_failed = run_final_checks(args.verbose)
+        passed += final_passed
+        failed += final_failed
+
     print()
     print(f"passed {passed}    failed {failed}    skipped {skipped}")
 
@@ -240,6 +245,101 @@ def main() -> int:
         print(f"\n{len(records)} rows appended to {args.record}")
 
     return 1 if failed else 0
+
+
+COMPARISON_EXPECTED = REPO_ROOT / "data" / "comparison-expected.csv"
+
+
+def run_final_checks(verbose: bool = False) -> tuple[int, int]:
+    """Final-term checks: comparison engine, Turing machine, automaton lexer.
+
+    Expected values come from data/comparison-expected.csv (derived by hand
+    before the engine existed) or from an independent oracle: the brute-force
+    agreement search, the bracket counter, and the hand-written lexer.
+    """
+    sys.path.insert(0, str(REPO_ROOT))
+    from src.lexer import LexicalError, tokenize
+    from src.mast import compare_text, mast_bruteforce
+    from src.parser import is_valid, parse
+    from src.subset import AutomatonLexer, equivalence_check
+    from src.turing import skeleton, traverse
+
+    passed = failed = 0
+    print("\nFinal-term checks")
+
+    def check(name: str, ok: bool, detail: str = "") -> None:
+        nonlocal passed, failed
+        if ok:
+            passed += 1
+            if verbose:
+                print(f"PASS     {name}")
+        else:
+            failed += 1
+            print(f"FAIL     {name}  {detail}")
+
+    # 1. The twelve comparison pairs against the hand-derived sizes.
+    with COMPARISON_EXPECTED.open(newline="", encoding="utf-8") as fh:
+        for row in csv.DictReader(fh):
+            a = (REPO_ROOT / row["Tree A"]).read_text(encoding="utf-8")
+            b = (REPO_ROOT / row["Tree B"]).read_text(encoding="utf-8")
+            result = compare_text(a, b)
+            expected = int(row["Expected MAST size"])
+            oracle = mast_bruteforce([parse(a), parse(b)])[0]
+            check(f"{row['Pair']:<18} MAST {row['What it tests']}",
+                  result.size == expected and oracle == expected,
+                  f"expected {expected}, DP {result.size}, brute force {oracle}")
+
+    # 2. The Turing machine visits every node of every valid tree exactly once.
+    tree_files = sorted((REPO_ROOT / "data" / "trees").glob("valid/*.nwk")) + \
+        sorted((REPO_ROOT / "data" / "trees").glob("boundary/*.nwk"))
+    for path in tree_files:
+        text = path.read_text(encoding="utf-8")
+        if not is_valid(text):
+            continue
+        run, order, _ = traverse(text)
+        nodes = parse(text).size()
+        check(f"{path.stem:<18} Turing machine post-order", run.accepted and run.halted and len(order) == nodes,
+              f"accepted={run.accepted}, visits={len(order)}, nodes={nodes}")
+
+    # 3. On invalid trees the machine's verdict matches a bracket counter.
+    for path in sorted((REPO_ROOT / "data" / "trees").glob("invalid/*.nwk")):
+        text = path.read_text(encoding="utf-8")
+        try:
+            word, _ = skeleton(tokenize(text))
+        except LexicalError:
+            continue
+        depth, balanced = 0, True
+        for symbol in word:
+            depth += {"(": 1, ")": -1}.get(symbol, 0)
+            balanced &= depth >= 0
+        balanced &= depth == 0
+        run, _, _ = traverse(text)
+        check(f"{path.stem:<18} Turing machine bracket verdict", run.accepted == balanced,
+              f"machine {run.accepted}, counter {balanced}")
+
+    # 4. The automaton-built lexer and the hand-written lexer agree everywhere.
+    lexer = AutomatonLexer()
+    disagreements = []
+    for path in sorted((REPO_ROOT / "data" / "trees").rglob("*.nwk")):
+        text = path.read_text(encoding="utf-8")
+        outcomes = []
+        for scan in (lexer.tokenize, tokenize):
+            try:
+                outcomes.append([(t.kind, t.text, t.position) for t in scan(text)])
+            except LexicalError as exc:
+                outcomes.append(("error", exc.position))
+        if outcomes[0] != outcomes[1]:
+            disagreements.append(path.stem)
+    check("all tree files        automaton lexer = hand lexer", not disagreements,
+          ", ".join(disagreements))
+
+    # 5. Thompson NFA, subset DFA and minimal DFA accept the same strings.
+    for pattern, alphabet, length in ((r"[0-9]+(\.[0-9]+)?", list("01."), 7),
+                                      (r"[a-zA-Z0-9_\-]+", list("a0_-.("), 5)):
+        checked, bad = equivalence_check(pattern, alphabet, length)
+        check(f"{pattern:<21} NFA = DFA = min DFA ({checked} strings)", bad == 0, f"{bad} disagreements")
+
+    return passed, failed
 
 
 if __name__ == "__main__":

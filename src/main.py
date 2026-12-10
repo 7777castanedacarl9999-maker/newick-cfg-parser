@@ -15,6 +15,14 @@
     python -m src.main --preserve   [max length]
     python -m src.main --all        data/trees/valid/TREE-V03.nwk
 
+Final term:
+    python -m src.main --regex      "[0-9]+(\\.[0-9]+)?"           regex -> NFA -> DFA -> min DFA
+    python -m src.main --lexdfa     data/trees/valid/TREE-V03.nwk    automaton-built lexer vs hand lexer
+    python -m src.main --compare    A.nwk B.nwk                      maximum agreement subtree
+    python -m src.main --compare    A.nwk B.nwk C.nwk                three trees: exhaustive search
+    python -m src.main --turing     data/trees/valid/TREE-V03.nwk    Turing-machine post-order traversal
+    python -m src.main --final      A.nwk B.nwk                      validate both, traverse, compare
+
 Every stage writes to standard output, so a run can be captured for the
 paper. `--all` runs the stages that take a tree, in pipeline order, which is
 the single flow Chapter IV reports.
@@ -211,6 +219,116 @@ def run_all(path: str) -> int:
     return 0
 
 
+def run_regex(pattern: str) -> int:
+    from src.regex_nfa import RegexError
+    from src.subset import report_regex
+
+    try:
+        print(report_regex(pattern, ["", "1", "1.5", "1.", ".5", "12.34", "A", "A_1-b", "a.b"]))
+    except RegexError as exc:
+        print(exc)
+        return 1
+    return 0
+
+
+def run_lexdfa(path: str | None) -> int:
+    from src.lexer import LexicalError, describe, tokenize
+    from src.subset import AutomatonLexer, subset_table
+
+    lexer = AutomatonLexer()
+    print("Token regular expressions (highest priority first):")
+    from src.subset import TOKEN_SPECS
+    for kind, pattern in TOKEN_SPECS:
+        print(f"    {kind:<7} {pattern}")
+    print()
+    print(f"combined eps-NFA states : {len(lexer.nfa.states)}")
+    print(f"subset-construction DFA : {len(lexer.dfa.states)} states")
+    print(f"minimised DFA           : {len(lexer.minimal.dfa.states)} states")
+    print()
+    print("Accepting states of the minimised DFA:")
+    for state, kind in sorted(lexer.minimal.token_of.items()):
+        print(f"    {state:<4} accepts {kind}")
+    if path is None:
+        return 0
+    text = _read(path)
+    print()
+    print(f"input: {text.strip()}")
+    results = []
+    for name, scan in (("automaton lexer", lexer.tokenize), ("hand lexer", tokenize)):
+        try:
+            tokens = scan(text)
+            results.append([(t.kind, t.text, t.position) for t in tokens])
+            print(f"  {name:<16}: {describe(tokens)}")
+        except LexicalError as exc:
+            results.append(("error", exc.position))
+            print(f"  {name:<16}: {exc}")
+    print(f"  agree: {'yes' if results[0] == results[1] else 'NO'}")
+    return 0 if results[0] == results[1] else 1
+
+
+def run_compare(paths: list[str]) -> int:
+    from src.mast import mast_bruteforce, report
+    from src.parser import parse
+
+    if len(paths) < 2:
+        raise ValueError("expected two or more newick files")
+    texts = [_read(p) for p in paths]
+    if len(texts) == 2:
+        print(report(texts[0], texts[1], Path(paths[0]).stem, Path(paths[1]).stem))
+        return 0
+    import time
+
+    trees = [parse(t) for t in texts]
+    start = time.perf_counter()
+    size, subset, examined = mast_bruteforce(trees)
+    elapsed = time.perf_counter() - start
+    for p, t in zip(paths, texts):
+        print(f"Tree {Path(p).stem}: {t.strip()}")
+    print()
+    print(f"{len(trees)} trees: exhaustive agreement search")
+    print(f"    MAST size {size}, leaf set {{{', '.join(subset)}}}")
+    print(f"    leaf subsets examined: {examined}   time: {elapsed:.4f} s")
+    print("    For three or more trees of unbounded degree the problem is NP-hard")
+    print("    (Amir & Keselman, 1997), so no polynomial algorithm is used here.")
+    return 0
+
+
+def run_turing(path: str) -> int:
+    from src.turing import report
+
+    print(report(_read(path)))
+    return 0
+
+
+def run_final(paths: list[str]) -> int:
+    """Validate two trees, traverse them on the Turing machine, compare them."""
+    if len(paths) != 2:
+        raise ValueError("expected two newick files")
+    from src.parser import is_valid
+
+    for path in paths:
+        print("=" * 72)
+        print(f"  VALIDATE {path}")
+        print("=" * 72)
+        run_validate(path)
+        print()
+    if not all(is_valid(_read(p)) for p in paths):
+        print("Comparison needs two valid trees.")
+        return 1
+    for path in paths:
+        print("=" * 72)
+        print(f"  TURING-MACHINE TRAVERSAL {path}")
+        print("=" * 72)
+        from src.turing import report
+
+        print(report(_read(path), show=12))
+        print()
+    print("=" * 72)
+    print("  COMPARISON")
+    print("=" * 72)
+    return run_compare(paths)
+
+
 def main(argv: list[str]) -> int:
     if len(argv) < 2:
         print(__doc__)
@@ -249,6 +367,16 @@ def main(argv: list[str]) -> int:
             return run_dfa(first or "number")
         if command == "--nerode":
             return run_nerode(first or "number")
+        if command == "--regex":
+            return run_regex(first or r"[0-9]+(\.[0-9]+)?")
+        if command == "--lexdfa":
+            return run_lexdfa(first)
+        if command == "--compare":
+            return run_compare(rest)
+        if command == "--turing":
+            return run_turing(first or _require("a newick file"))
+        if command == "--final":
+            return run_final(rest)
         if command == "--preserve":
             return run_preserve(int(first) if first else 5)
     except FileNotFoundError as exc:
