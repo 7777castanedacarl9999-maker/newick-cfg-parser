@@ -1,0 +1,30 @@
+Closure properties of context-free languages
+
+L1 = { a^n b^n : n >= 1 }      S -> a S b | a b
+L2 = { c^m : m >= 1 }          S -> c S | c
+
+--- union L1 ∪ L2
+S0 -> S | S2
+S -> a S b | a b
+S2 -> c S2 | c
+
+--- concatenation L1 L2
+S0 -> S S2
+S -> a S b | a b
+S2 -> c S2 | c
+
+--- Kleene star L1*
+S0 -> S S0 | eps
+S -> a S b | a b
+
+--- each construction checked against its definition on every string up to length 6
+    union          1093 strings, 0 disagreements
+    concatenation  1093 strings, 0 disagreements
+    star           1093 strings, 0 disagreements
+
+--- intersection is NOT closed
+    A = { a^n b^n c^m } and B = { a^m b^n c^n } are context-free,
+    but A ∩ B = { a^n b^n c^n }, which the pumping lemma for context-free
+    languages shows is not context-free. Hence the class is not closed under
+    intersection, and (by De Morgan, since it is closed under union) not under
+    complement either.

@@ -166,5 +166,9 @@ PASS     TREE-I25           Turing machine bracket verdict
 PASS     all tree files        automaton lexer = hand lexer
 PASS     [0-9]+(\.[0-9]+)?     NFA = DFA = min DFA (3280 strings)
 PASS     [a-zA-Z0-9_\-]+       NFA = DFA = min DFA (9331 strings)
+PASS     closure union          vs definition (1093 strings)
+PASS     closure concatenation  vs definition (1093 strings)
+PASS     closure star           vs definition (1093 strings)
+PASS     reduction IS <=p MAST on 50 random graphs
 
-passed 165    failed 0    skipped 0
+passed 169    failed 0    skipped 0

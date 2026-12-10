@@ -107,10 +107,11 @@ python -m src.main --turing     data/trees/comparison/COMP-09A.nwk  # Turing-mac
 python -m src.main --compare    data/trees/comparison/COMP-09A.nwk data/trees/comparison/COMP-09B.nwk
 python -m src.main --compare    A.nwk B.nwk C.nwk                 # three trees: exhaustive (NP-hard case)
 python -m src.main --final      data/trees/comparison/COMP-12A.nwk data/trees/comparison/COMP-12B.nwk
+python -m src.main --closure                                      # closure of CFLs under union, concatenation, star
 python -m src.main --reduction                                    # worked NP-hardness reduction, checked on 200 random graphs
 python -m src.main --viz                                          # state diagrams and trees as .dot (and .png with Graphviz)
 
-python -m tests.run_tests                                         # 112 catalogued tests + 53 Final-term checks
+python -m tests.run_tests                                         # 112 catalogued tests + 57 Final-term checks
 python tools/benchmark.py                                         # timings in results/final/ (about 30 s)
 ```
 
@@ -144,6 +145,7 @@ name, for example `python -m src.main --validate my-tree.nwk`.
 | `src/subset.py` | Subset construction, the automaton-built lexer, NFA/DFA equivalence check |
 | `src/turing.py` | Turing-machine simulator, post-order traversal machine, RAM comparison |
 | `src/mast.py` | Two-tree maximum agreement subtree (Steel-Warnow DP, Hungarian matching), brute-force oracle |
+| `src/closure.py` | Closure constructions (union, concatenation, Kleene star) checked with CYK |
 | `src/reduction.py` | Worked reduction INDEPENDENT-SET to k-tree MAST, checked on random graphs |
 | `src/viz.py` | Graphviz state diagrams (lexer DFA, NFA, PDA, TM) and tree drawings |
 | `src/main.py` | Integrated pipeline: one entry point over every stage |

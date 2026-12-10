@@ -339,6 +339,24 @@ def run_final_checks(verbose: bool = False) -> tuple[int, int]:
         checked, bad = equivalence_check(pattern, alphabet, length)
         check(f"{pattern:<21} NFA = DFA = min DFA ({checked} strings)", bad == 0, f"{bad} disagreements")
 
+    # 6. Closure constructions agree with their definitions.
+    from src.closure import verify as verify_closure
+    for name, checked, bad in verify_closure(6):
+        check(f"closure {name:<14} vs definition ({checked} strings)", bad == 0, f"{bad} disagreements")
+
+    # 7. The reduction: alpha(G) equals the MAST size on random graphs.
+    import random as _random
+    import itertools as _it
+    from src.reduction import check as reduction_check
+    rng = _random.Random(1972)
+    consistent = 0
+    for _ in range(50):
+        n = rng.randint(3, 7)
+        vs = [f"v{i}" for i in range(n)]
+        es = [pair for pair in _it.combinations(vs, 2) if rng.random() < 0.35]
+        consistent += reduction_check(vs, es)["consistent"]
+    check("reduction IS <=p MAST on 50 random graphs", consistent == 50, f"{consistent}/50")
+
     return passed, failed
 
 
