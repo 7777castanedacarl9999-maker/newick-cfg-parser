@@ -242,14 +242,29 @@ class NFA:
             f"  q0 = {self.start}, F = {sorted(self.accepting)}",
             "  delta:",
         ]
-        shown = 0
-        for (source, symbol), targets in sorted(self.delta.items(), key=lambda kv: (kv[0][0], kv[0][1])):
-            lines.append(f"    ({source}, {symbol}) -> {sorted(targets)}")
-            shown += 1
-            if shown >= limit:
-                lines.append(f"    ... ({len(self.delta) - shown} more entries)")
+        grouped: dict[tuple[int, tuple[int, ...]], set[str]] = {}
+        for (source, symbol), targets in self.delta.items():
+            grouped.setdefault((source, tuple(sorted(targets))), set()).add(symbol)
+        rows = sorted(grouped.items(), key=lambda kv: (kv[0][0], kv[0][1]))
+        for k, ((source, targets), symbols) in enumerate(rows):
+            if k >= limit:
+                lines.append(f"    ... ({len(rows) - limit} more entries)")
                 break
+            lines.append(f"    ({source}, {compress_symbols(symbols)}) -> {list(targets)}")
         return "\n".join(lines)
+
+
+def compress_symbols(symbols: set[str]) -> str:
+    """Write a set of input symbols compactly, e.g. {0..9} as 0-9."""
+    rest = set(symbols)
+    parts = []
+    for low, high in (("0", "9"), ("a", "z"), ("A", "Z")):
+        span = {chr(c) for c in range(ord(low), ord(high) + 1)}
+        if span <= rest:
+            parts.append(f"{low}-{high}")
+            rest -= span
+    parts += sorted(rest)
+    return " ".join(parts)
 
 
 class _Builder:

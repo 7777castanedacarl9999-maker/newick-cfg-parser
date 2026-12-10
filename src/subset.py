@@ -23,7 +23,7 @@ from dataclasses import dataclass
 
 from src.dfa_min import DFA, minimise
 from src.lexer import LexicalError, Token
-from src.regex_nfa import NFA, combined_nfa, thompson
+from src.regex_nfa import NFA, combined_nfa, compress_symbols, thompson
 
 DEAD = "∅"
 
@@ -115,14 +115,23 @@ def subset_table(dfa: DFA, steps: list[SubsetStep], subsets: dict[str, frozenset
         mark = "*" if old in dfa.accepting else " "
         lines.append(f"  {mark}{new:<9} = {old}")
     lines.append("")
-    lines.append("  step  from  symbol  move(S,a)            ECLOSE(move)          to   new?")
-    for k, step in enumerate(steps[:limit]):
+    lines.append("  from  symbols   move(S,a)            ECLOSE(move)              to   new?")
+    groups: list[tuple[str, set[str], frozenset, frozenset, str, bool]] = []
+    for step in steps:
+        for g in groups:
+            if g[0] == step.source and g[2] == step.moved and g[3] == step.closure:
+                g[1].add(step.symbol)
+                break
+        else:
+            groups.append((step.source, {step.symbol}, step.moved, step.closure, step.target, step.new))
+    for k, (source, symbols, moved, closure, target, new) in enumerate(groups):
+        if k >= limit:
+            lines.append(f"  ... {len(groups) - limit} more rows")
+            break
         lines.append(
-            f"  {k:>4}  {mapping[step.source]:<4}  {step.symbol!r:<6}  {_name(step.moved):<20} "
-            f"{_name(step.closure):<20}  {mapping[step.target]:<4} {'yes' if step.new else ''}"
+            f"  {mapping[source]:<4}  {compress_symbols(symbols):<8}  {_name(moved):<20} "
+            f"{_name(closure):<24}  {mapping[target]:<4} {'yes' if new else ''}"
         )
-    if len(steps) > limit:
-        lines.append(f"  ... {len(steps) - limit} more steps")
     return "\n".join(lines)
 
 
