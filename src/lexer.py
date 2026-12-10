@@ -97,18 +97,23 @@ def tokenize(text: str) -> list[Token]:
             while i < len(source) and source[i] in DIGITS:
                 i += 1
             # One decimal point, and only if digits follow it.
+            has_point = False
             if (
                 i < len(source)
                 and source[i] == "."
                 and i + 1 < len(source)
                 and source[i + 1] in DIGITS
             ):
+                has_point = True
                 i += 1
                 while i < len(source) and source[i] in DIGITS:
                     i += 1
             # A letter, underscore or hyphen touching the digits makes this a
             # name, not a number: '1e-5' is the name '1e-5', not a number.
-            if i < len(source) and source[i] in NAME_CHARS:
+            # Not after a decimal point, though: '.' is not a name character,
+            # so '1.5a' is NUMBER '1.5' then NAME 'a' (maximal munch), as the
+            # automaton-built lexer in src.subset derives from the regexes.
+            if not has_point and i < len(source) and source[i] in NAME_CHARS:
                 while i < len(source) and source[i] in NAME_CHARS:
                     i += 1
                 tokens.append(Token(NAME, source[start:i], start))
