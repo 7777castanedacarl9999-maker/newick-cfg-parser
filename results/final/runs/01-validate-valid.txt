@@ -1,0 +1,10 @@
+ACCEPTED
+  leaves     : 2
+  nodes      : 3
+  height     : 2
+  steps      : 18
+  max depth  : 10
+  parse tree :
+    node (unnamed)
+      leaf A : 0.1
+      leaf B : 0.2

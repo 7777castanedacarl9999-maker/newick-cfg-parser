@@ -1,0 +1,22 @@
+Tree COMP-04A: (A,B,C);
+Tree COMP-04B: (D,E,F);
+
+--- leaf sets
+    common        : {}  (0)
+    only in COMP-04A: {A, B, C}
+    only in COMP-04B: {D, E, F}
+
+--- structural difference over the common leaves
+    clusters only in COMP-04A: none
+    clusters only in COMP-04B: none
+    cluster (Robinson-Foulds) difference: 0
+
+--- maximum agreement subtree (rooted, Steel-Warnow DP)
+    size          : 0 of 0 common leaves  (similarity 0.00)
+    leaf set      : {}
+    agreement tree: ;
+    unmatched     : {}  (common leaves left out)
+    table cells   : 0   Hungarian matchings: 0
+
+--- brute-force check (every leaf subset, exponential)
+    size 0, subsets examined 0: agrees with the DP

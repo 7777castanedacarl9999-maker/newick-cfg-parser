@@ -1,0 +1,23 @@
+Tree COMP-03A: ((A,B),C);
+Tree COMP-03B: (A,(B,C));
+
+--- leaf sets
+    common        : {A, B, C}  (3)
+    only in COMP-03A: {}
+    only in COMP-03B: {}
+
+--- structural difference over the common leaves
+    clusters only in COMP-03A: {A,B}
+    clusters only in COMP-03B: {B,C}
+    cluster (Robinson-Foulds) difference: 2
+
+--- maximum agreement subtree (rooted, Steel-Warnow DP)
+    size          : 2 of 3 common leaves  (similarity 0.67)
+    leaf set      : {A, C}
+    agreement tree: (A,C);
+    unmatched     : {B}  (common leaves left out)
+    table cells   : 25   Hungarian matchings: 0
+
+--- brute-force check (every leaf subset, exponential)
+    size 2, subsets examined 2: agrees with the DP
+    note: the agreement subtree need not be unique; this is one of maximum size

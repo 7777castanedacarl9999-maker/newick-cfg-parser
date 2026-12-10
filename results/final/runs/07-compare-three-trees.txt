@@ -1,0 +1,9 @@
+Tree COMP-09A: (((A,B),C),(D,E));
+Tree COMP-09B: (((A,B),D),(C,E));
+Tree COMP-10A: (((A,B),(C,D)),(E,F));
+
+3 trees: exhaustive agreement search
+    MAST size 3, leaf set {A, B, C}
+    leaf subsets examined: 7   time: 0.0002 s
+    For three or more trees of unbounded degree the problem is NP-hard
+    (Amir & Keselman, 1997), so no polynomial algorithm is used here.

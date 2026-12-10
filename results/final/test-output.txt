@@ -1,0 +1,170 @@
+
+PASS     GRAM-NWK           The Newick grammar the parser implements
+PASS     TREE-V01           Basic topology and lengths
+PASS     TREE-V02           Basic topology and lengths
+PASS     TREE-V03           Basic topology and lengths
+PASS     TREE-V04           Basic topology and lengths
+PASS     TREE-V05           Basic topology and lengths
+PASS     TREE-V06           Basic topology and lengths
+PASS     TREE-V07           Basic topology and lengths
+PASS     TREE-V08           Basic topology and lengths
+PASS     TREE-V09           Basic topology and lengths
+PASS     TREE-V10           Basic topology and lengths
+PASS     TREE-B01           Single leaf
+PASS     TREE-B02           Single-child node
+PASS     TREE-B03           50 levels nesting
+PASS     TREE-B04           Very long label
+PASS     TREE-B05           20-leaf polytomy
+PASS     TREE-I01           missing ) at end
+PASS     TREE-I02           missing ) in middle
+PASS     TREE-I03           extra )
+PASS     TREE-I04           missing (
+PASS     TREE-I05           inverted parens
+PASS     TREE-I06           no ;
+PASS     TREE-I07           ; in wrong place
+PASS     TREE-I08           empty string
+PASS     TREE-I09           only (A,B) newline
+PASS     TREE-I10           ; doubled
+PASS     TREE-I11           A:x
+PASS     TREE-I12           A:
+PASS     TREE-I13           A:-1
+PASS     TREE-I14           A:1e-5
+PASS     TREE-I15           A:1.2.3
+PASS     TREE-I16           (A,,B)
+PASS     TREE-I17           (,A)
+PASS     TREE-I18           (A,)
+PASS     TREE-I19           (,)
+PASS     TREE-I20           ()
+PASS     TREE-I21           A;B
+PASS     TREE-I22           (A,B);C;
+PASS     TREE-I23           A;;
+PASS     TREE-I24           A; X
+PASS     TREE-I25           (A,B);)
+PASS     TREE-I26           space in label
+PASS     TREE-I27           hash symbol
+PASS     TREE-I28           at symbol
+PASS     TREE-I29           quoted label
+PASS     TREE-I30           bracketed comment
+PASS     TREE-G-BAL-10      Balanced 10
+PASS     TREE-G-CAT-10      Caterpillar 10
+PASS     TREE-G-POLY-10     Polytomy 10
+PASS     TREE-G-BAL-100     Balanced 100
+PASS     TREE-G-CAT-100     Caterpillar 100
+PASS     TREE-G-POLY-100    Polytomy 100
+PASS     TREE-G-BAL-1000    Balanced 1000
+PASS     TREE-G-CAT-1000    Caterpillar 1000
+PASS     TREE-G-POLY-1000   Polytomy 1000
+PASS     TREE-G-BAL-5000    Balanced 5000
+PASS     TREE-G-CAT-5000    Caterpillar 5000
+PASS     TREE-G-POLY-5000   Polytomy 5000
+PASS     TREE-G-BAL-10000   Balanced 10000
+PASS     TREE-G-CAT-10000   Caterpillar 10000
+PASS     TREE-G-POLY-10000  Polytomy 10000
+PASS     COMP-01A           Identical (Tree A)
+PASS     COMP-01B           Identical (Tree B)
+PASS     COMP-02A           One swap (Tree A)
+PASS     COMP-02B           One swap (Tree B)
+PASS     COMP-03A           Different arrangement (Tree A)
+PASS     COMP-03B           Different arrangement (Tree B)
+PASS     COMP-04A           Different leaf sets (Tree A)
+PASS     COMP-04B           Different leaf sets (Tree B)
+PASS     COMP-05A           Differing resolution (Tree A)
+PASS     COMP-05B           Differing resolution (Tree B)
+PASS     COMP-06A           Different lengths, same topology (Tree A)
+PASS     COMP-06B           Different lengths, same topology (Tree B)
+PASS     COMP-07A           Subset leaf set (Tree A)
+PASS     COMP-07B           Subset leaf set (Tree B)
+PASS     COMP-08A           Partial leaf overlap (Tree A)
+PASS     COMP-08B           Partial leaf overlap (Tree B)
+PASS     COMP-09A           Relocated subtree (Tree A)
+PASS     COMP-09B           Relocated subtree (Tree B)
+PASS     COMP-10A           No agreement, same leaves (A)
+PASS     COMP-10B           No agreement, same leaves (B)
+PASS     COMP-11A           Internal labels differ (Tree A)
+PASS     COMP-11B           Internal labels differ (Tree B)
+PASS     COMP-12A           Balanced vs caterpillar (A)
+PASS     COMP-12B           Balanced vs caterpillar (B)
+PASS     GRAM-V01           Simple valid grammar
+PASS     GRAM-V02           Tiny balanced parens
+PASS     GRAM-V03           Newick subset mock, complete
+PASS     GRAM-I01           Missing ->
+PASS     GRAM-I02           Empty file
+PASS     GRAM-I03           Empty alternative
+PASS     GRAM-I04           No rules for A
+PASS     GRAM-I05           Stray symbols
+PASS     GRAM-E01           One nullable variable (eps)
+PASS     GRAM-E02           Chained nullable (eps)
+PASS     GRAM-E03           All nullable (eps)
+PASS     GRAM-U01           Single chain
+PASS     GRAM-U02           Cycle
+PASS     GRAM-S01           Unreachable variable
+PASS     GRAM-S02           Non-generating variable
+PASS     GRAM-S03           Both useless types
+PASS     GRAM-A01           Ambiguous polytomy
+PASS     GRAM-A02           Right-recursive fix
+PASS     GRAM-F01           Valid CNF
+PASS     GRAM-F02           Invalid CNF
+PASS     GRAM-F03           Valid GNF
+PASS     GRAM-F04           Invalid GNF
+PASS     GRAM-P01           Deep stack test
+PASS     GRAM-P02           Eps transitions via nullable A
+PASS     GRAM-P03           NPDA branching
+PASS     GRAM-L01           120 productions, already CNF
+PASS     GRAM-L02           150 productions, mixed RHS
+
+Final-term checks
+PASS     COMP-01            MAST Identical
+PASS     COMP-02            MAST One swap
+PASS     COMP-03            MAST Different arrangement
+PASS     COMP-04            MAST Different leaf sets
+PASS     COMP-05            MAST Differing resolution
+PASS     COMP-06            MAST Same topology, different lengths
+PASS     COMP-07            MAST Subset leaf set
+PASS     COMP-08            MAST Partial leaf overlap
+PASS     COMP-09            MAST Relocated subtree
+PASS     COMP-10            MAST No agreement, same leaves
+PASS     COMP-11            MAST Internal labels differ
+PASS     COMP-12            MAST Balanced vs caterpillar
+PASS     TREE-V01           Turing machine post-order
+PASS     TREE-V02           Turing machine post-order
+PASS     TREE-V03           Turing machine post-order
+PASS     TREE-V04           Turing machine post-order
+PASS     TREE-V05           Turing machine post-order
+PASS     TREE-V06           Turing machine post-order
+PASS     TREE-V07           Turing machine post-order
+PASS     TREE-V08           Turing machine post-order
+PASS     TREE-V09           Turing machine post-order
+PASS     TREE-V10           Turing machine post-order
+PASS     TREE-B01           Turing machine post-order
+PASS     TREE-B02           Turing machine post-order
+PASS     TREE-B03           Turing machine post-order
+PASS     TREE-B04           Turing machine post-order
+PASS     TREE-B05           Turing machine post-order
+PASS     TREE-I01           Turing machine bracket verdict
+PASS     TREE-I02           Turing machine bracket verdict
+PASS     TREE-I03           Turing machine bracket verdict
+PASS     TREE-I04           Turing machine bracket verdict
+PASS     TREE-I05           Turing machine bracket verdict
+PASS     TREE-I06           Turing machine bracket verdict
+PASS     TREE-I07           Turing machine bracket verdict
+PASS     TREE-I08           Turing machine bracket verdict
+PASS     TREE-I09           Turing machine bracket verdict
+PASS     TREE-I10           Turing machine bracket verdict
+PASS     TREE-I11           Turing machine bracket verdict
+PASS     TREE-I12           Turing machine bracket verdict
+PASS     TREE-I13           Turing machine bracket verdict
+PASS     TREE-I14           Turing machine bracket verdict
+PASS     TREE-I16           Turing machine bracket verdict
+PASS     TREE-I17           Turing machine bracket verdict
+PASS     TREE-I18           Turing machine bracket verdict
+PASS     TREE-I19           Turing machine bracket verdict
+PASS     TREE-I20           Turing machine bracket verdict
+PASS     TREE-I21           Turing machine bracket verdict
+PASS     TREE-I22           Turing machine bracket verdict
+PASS     TREE-I23           Turing machine bracket verdict
+PASS     TREE-I25           Turing machine bracket verdict
+PASS     all tree files        automaton lexer = hand lexer
+PASS     [0-9]+(\.[0-9]+)?     NFA = DFA = min DFA (3280 strings)
+PASS     [a-zA-Z0-9_\-]+       NFA = DFA = min DFA (9331 strings)
+
+passed 165    failed 0    skipped 0

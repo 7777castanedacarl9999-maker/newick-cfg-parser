@@ -1,0 +1,5 @@
+REJECTED (parser)
+  position   : 4
+  found      : end of input
+  expected   : RPAREN
+  production : Internal -> ( BranchSet ) OptName

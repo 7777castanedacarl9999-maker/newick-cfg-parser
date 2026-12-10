@@ -1,0 +1,23 @@
+Tree COMP-12A: (((A,B),(C,D)),((E,F),(G,H)));
+Tree COMP-12B: (A,(B,(C,(D,(E,(F,(G,H)))))));
+
+--- leaf sets
+    common        : {A, B, C, D, E, F, G, H}  (8)
+    only in COMP-12A: {}
+    only in COMP-12B: {}
+
+--- structural difference over the common leaves
+    clusters only in COMP-12A: {A,B,C,D}, {A,B}, {C,D}, {E,F}
+    clusters only in COMP-12B: {B,C,D,E,F,G,H}, {C,D,E,F,G,H}, {D,E,F,G,H}, {F,G,H}
+    cluster (Robinson-Foulds) difference: 8
+
+--- maximum agreement subtree (rooted, Steel-Warnow DP)
+    size          : 4 of 8 common leaves  (similarity 0.50)
+    leaf set      : {A, E, G, H}
+    agreement tree: (((G,H),E),A);
+    unmatched     : {B, C, D, F}  (common leaves left out)
+    table cells   : 225   Hungarian matchings: 0
+
+--- brute-force check (every leaf subset, exponential)
+    size 4, subsets examined 127: agrees with the DP
+    note: the agreement subtree need not be unique; this is one of maximum size

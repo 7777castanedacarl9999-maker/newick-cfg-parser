@@ -1,0 +1,75 @@
+Turing machine: post-order traversal of the bracket skeleton
+
+M = (Q, Sigma, Gamma, delta, q0, q_accept, q_reject)
+  Q        = { q0, q1, q2, q_accept, q_reject }
+  Sigma    = { (, ), a }
+  Gamma    = { (, ), X, _, a }   (_ is the blank)
+  q0       = q0
+  q_accept = q_accept
+  q_reject = q_reject
+  delta (state, read) -> (state, write, move):
+    (q0, () -> (q0, (, R)
+    (q0, )) -> (q1, X, L)
+    (q0, X) -> (q0, X, R)
+    (q0, _) -> (q2, _, L)
+    (q0, a) -> (q0, a, R)
+    (q1, () -> (q0, X, R)
+    (q1, X) -> (q1, X, L)
+    (q1, _) -> (q_reject, _, R)
+    (q1, a) -> (q1, X, L)
+    (q2, () -> (q_reject, (, R)
+    (q2, X) -> (q2, X, L)
+    (q2, _) -> (q_accept, _, R)
+    (q2, a) -> (q2, X, L)
+
+input tree : (((A,B),C),(D,E));
+tape word  : (((aa)a)(aa))   (n = 13)
+
+--- first 40 instantaneous descriptions (u [state] v)
+       0: _ [q0] (((aa)a)(aa))_
+       1: _( [q0] ((aa)a)(aa))_
+       2: _(( [q0] (aa)a)(aa))_
+       3: _((( [q0] aa)a)(aa))_
+       4: _(((a [q0] a)a)(aa))_
+       5: _(((aa [q0] )a)(aa))_
+       6: _(((a [q1] aXa)(aa))_
+       7: _((( [q1] aXXa)(aa))_
+       8: _(( [q1] (XXXa)(aa))_
+       9: _((X [q0] XXXa)(aa))_
+      10: _((XX [q0] XXa)(aa))_
+      11: _((XXX [q0] Xa)(aa))_
+      12: _((XXXX [q0] a)(aa))_
+      13: _((XXXXa [q0] )(aa))_
+      14: _((XXXX [q1] aX(aa))_
+      15: _((XXX [q1] XXX(aa))_
+      16: _((XX [q1] XXXX(aa))_
+      17: _((X [q1] XXXXX(aa))_
+      18: _(( [q1] XXXXXX(aa))_
+      19: _( [q1] (XXXXXX(aa))_
+      20: _(X [q0] XXXXXX(aa))_
+      21: _(XX [q0] XXXXX(aa))_
+      22: _(XXX [q0] XXXX(aa))_
+      23: _(XXXX [q0] XXX(aa))_
+      24: _(XXXXX [q0] XX(aa))_
+      25: _(XXXXXX [q0] X(aa))_
+      26: _(XXXXXXX [q0] (aa))_
+      27: _(XXXXXXX( [q0] aa))_
+      28: _(XXXXXXX(a [q0] a))_
+      29: _(XXXXXXX(aa [q0] ))_
+      30: _(XXXXXXX(a [q1] aX)_
+      31: _(XXXXXXX( [q1] aXX)_
+      32: _(XXXXXXX [q1] (XXX)_
+      33: _(XXXXXXXX [q0] XXX)_
+      34: _(XXXXXXXXX [q0] XX)_
+      35: _(XXXXXXXXXX [q0] X)_
+      36: _(XXXXXXXXXXX [q0] )_
+      37: _(XXXXXXXXXX [q1] XX_
+      38: _(XXXXXXXXX [q1] XXX_
+      39: _(XXXXXXXX [q1] XXXX_
+    ... 37 more
+
+--- result : ACCEPT in state q_accept after 76 steps (bound (n+2)^2 = 225)
+    halted by the machine itself: yes
+    visit order (post-order, children right to left):
+      B -> A -> node{A,B,C,D,E} -> C -> node{A,B,C,D,E} -> E -> D -> node{D,E} -> node{A,B,C,D,E}
+    RAM traversal of the same tree: 35 unit operations

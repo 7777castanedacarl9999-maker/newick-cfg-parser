@@ -1,0 +1,81 @@
+Benchmark environment
+  python   : 3.13.18 (CPython)
+  platform : Linux-6.18.44-fc-v1478-x86_64-with-glibc2.39
+  machine  : x86_64, x86_64
+  date     : 2026-12-10 22:03
+
+1. Lexing and parsing the generated trees (median of 3 runs)
+   file                   leaves  tokens     lex s   parse s    steps  depth
+   TREE-G-BAL-10              10      76    0.0000    0.0003      122     28
+   TREE-G-BAL-100            100     796    0.0005    0.0013     1292     46
+   TREE-G-BAL-1000          1000    7996    0.0054    0.0116    12992     64
+   TREE-G-BAL-5000          5000   39996    0.0303    0.0783    64992     82
+   TREE-G-BAL-10000        10000   79996    0.0556    0.1612   129992     88
+   TREE-G-CAT-10              10      76    0.0001    0.0004      122     58
+   TREE-G-CAT-100            100     796    0.0004    0.0019     1292    598
+   TREE-G-CAT-1000          1000    7996    0.0044    0.0132    12992   5998
+   TREE-G-CAT-5000          5000   39996    0.0314    0.0781    64992  29998
+   TREE-G-CAT-10000        10000   79996    0.0635    0.1469   129992  59998
+   TREE-G-POLY-10             10      45    0.0000    0.0003       66     26
+   TREE-G-POLY-100           100     405    0.0002    0.0008      606    206
+   TREE-G-POLY-1000         1000    4005    0.0031    0.0064     6006   2006
+   TREE-G-POLY-5000         5000   20005    0.0105    0.0585    30006  10006
+   TREE-G-POLY-10000       10000   40005    0.0493    0.2323    60006  20006
+   log-log slope of parse time against tokens: 0.92  (1.00 = linear)
+
+2. Turing-machine traversal vs RAM traversal
+   tree                 n (tape)    TM steps  steps/n^2  RAM ops  ops/n
+   BAL-10                     28         208      0.265       75   2.68
+   BAL-100                   298        4036      0.045      795   2.67
+   BAL-1000                 2998       59860      0.007     7995   2.67
+   BAL-2000                 5998      131716      0.004    15995   2.67
+   CAT-10                     28         328      0.418       75   2.68
+   CAT-100                   298       30298      0.341      795   2.67
+   CAT-1000                 2998     3002998      0.334     7995   2.67
+   CAT-2000                 5998    12005998      0.334    15995   2.67
+   POLY-10                    12          48      0.333       35   2.92
+   POLY-100                  102         408      0.039      305   2.99
+   POLY-1000                1002        4008      0.004     3005   3.00
+   POLY-2000                2002        8008      0.002     6005   3.00
+   log-log slope of TM steps, BAL : 1.20  (2.00 = quadratic)
+   log-log slope of TM steps, CAT : 1.96  (2.00 = quadratic)
+   log-log slope of TM steps, POLY: 1.00  (2.00 = quadratic)
+
+3. Two-tree MAST (Steel-Warnow DP), balanced vs caterpillar on the same leaves
+    leaves  MAST  table cells    time s
+        10     5          361    0.0008
+        50     7         9801    0.0050
+       100     8        39601    0.0153
+       250     9       249001    0.0827
+       500    10       998001    0.3936
+      1000    11      3996001    1.7836
+      1500    12      8994001    2.9576
+      2000    12     15992001    5.8512
+   log-log slope of time against leaves: 2.00  (2.00 = quadratic; fitted on n >= 100)
+
+4. Exhaustive agreement search on random binary trees (seed 2026)
+    leaves  k  MAST   subsets   brute s  DP s (k=2)
+         6  2     3        23    0.0007    0.000838
+         6  3     3        39    0.0009            
+         7  2     4        55    0.0014    0.001030
+         7  3     3        95    0.0026            
+         8  2     5        78    0.0025    0.001200
+         8  3     3       182    0.0055            
+         9  2     4       282    0.0093    0.000950
+         9  3     3       390    0.0101            
+        10  2     4       746    0.0270    0.000985
+        10  3     3       872    0.0299            
+        11  2     5      1328    0.0483    0.001098
+        11  3     3      1817    0.0612            
+        12  2     4      3321    0.1593    0.000985
+        12  3     3      3802    0.1250            
+        13  2     6      4431    0.1865    0.001319
+        13  3     5      6222    0.2942            
+        14  2     5     12934    0.6026    0.001622
+        14  3     4     15250    0.8172            
+        15  2     7     16915    1.0222    0.007015
+        15  3     5     27858    1.2129            
+        16  2     5     59588    3.0554    0.001465
+        16  3     4     63940    3.5322            
+   three trees: subsets examined grow by a factor of 2.12 per added leaf (median; 2.00 = doubling)
+

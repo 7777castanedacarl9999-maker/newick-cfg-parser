@@ -1,0 +1,27 @@
+Token regular expressions (highest priority first):
+    LPAREN  \(
+    RPAREN  \)
+    COMMA   ,
+    COLON   :
+    SEMI    ;
+    NUMBER  [0-9]+(\.[0-9]+)?
+    NAME    [a-zA-Z0-9_\-]+
+
+combined eps-NFA states : 35
+subset-construction DFA : 13 states
+minimised DFA           : 10 states
+
+Accepting states of the minimised DFA:
+    M1   accepts SEMI
+    M2   accepts NUMBER
+    M3   accepts NUMBER
+    M5   accepts LPAREN
+    M6   accepts NAME
+    M7   accepts RPAREN
+    M8   accepts COMMA
+    M9   accepts COLON
+
+input: (A:0.1,B:0.2);
+  automaton lexer : LPAREN:( NAME:A COLON:: NUMBER:0.1 COMMA:, NAME:B COLON:: NUMBER:0.2 RPAREN:) SEMI:;
+  hand lexer      : LPAREN:( NAME:A COLON:: NUMBER:0.1 COMMA:, NAME:B COLON:: NUMBER:0.2 RPAREN:) SEMI:;
+  agree: yes

@@ -9,6 +9,7 @@ env/
 # Program output — regenerate with the commands in the README
 results/*
 !results/.gitkeep
+!results/final/
 *.log
 
 # Editors and OS
