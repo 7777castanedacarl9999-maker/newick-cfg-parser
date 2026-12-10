@@ -1,5 +1,5 @@
 digraph "NUMBER eps-NFA" {
-  rankdir=LR; node [shape=circle, fontname=Helvetica]; edge [fontname=Helvetica, fontsize=11];
+  rankdir=TB; node [shape=circle, fontname=Helvetica]; edge [fontname=Helvetica, fontsize=11];
   start [shape=point];
   start -> 0;
   0 [shape=circle];
