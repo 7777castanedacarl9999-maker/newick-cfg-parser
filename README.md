@@ -16,7 +16,18 @@ phylogenetic tree, using a context-free grammar and a pushdown automaton rather
 than a parsing library. It reports structured syntax errors, shows derivations
 and parse trees, and applies the standard grammar transformations
 (simplification, Chomsky Normal Form, Greibach Normal Form). The Final Term adds
-an agreement-subtree comparison engine.
+an agreement-subtree comparison engine, a Turing-machine traversal with its
+halting bound, the regular-expression to NFA to DFA pipeline that builds the
+lexer, and measured complexity results.
+
+**Pipeline at a glance**
+
+```
+token regexes --Thompson--> eps-NFA --subset construction--> DFA --minimise--> lexer DFA
+Newick text --lexer--> tokens --recursive descent (= PDA)--> parse tree
+parse tree --Turing machine--> post-order traversal (halts in < (n+2)^2 steps)
+two parse trees --Steel-Warnow DP + Hungarian matching--> maximum agreement subtree
+```
 
 ## 2. Requirements
 
@@ -53,7 +64,9 @@ newick-cfg-parser/
 │       ├── generated/    TREE-G-*  (performance trees)
 │       └── comparison/   COMP-01A/B … COMP-12A/B
 ├── docs/                 decision log, correction record, contribution log
-└── results/              program output and timing runs (git-ignored)
+└── results/
+    └── final/            committed Final-term evidence: test output, benchmark CSVs,
+                          and the captured output of every demonstration command (runs/)
 ```
 
 ## 4. How to run
@@ -84,8 +97,22 @@ python -m src.main --pumping    [p]                               # pumping-lemm
 # Whole pipeline, and checks
 python -m src.main --all        data/trees/valid/TREE-V03.nwk     # every stage that takes a tree
 python -m src.main --preserve   [max length]                      # original, simplified, CNF, GNF agree (default 5; the paper uses 8)
-python -m tests.run_tests                                         # all 112 catalogued tests
+
+# Final term
+python -m src.main --regex      "[0-9]+(\.[0-9]+)?"             # regex -> eps-NFA -> DFA -> minimal DFA
+python -m src.main --lexdfa     data/trees/valid/TREE-V03.nwk     # automaton-built lexer vs hand lexer
+python -m src.main --turing     data/trees/comparison/COMP-09A.nwk  # Turing-machine post-order traversal
+python -m src.main --compare    data/trees/comparison/COMP-09A.nwk data/trees/comparison/COMP-09B.nwk
+python -m src.main --compare    A.nwk B.nwk C.nwk                 # three trees: exhaustive (NP-hard case)
+python -m src.main --final      data/trees/comparison/COMP-12A.nwk data/trees/comparison/COMP-12B.nwk
+
+python -m tests.run_tests                                         # 112 catalogued tests + 53 Final-term checks
+python tools/benchmark.py                                         # timings in results/final/ (about 30 s)
 ```
+
+On Windows use `py` in place of `python3`/`python` if that is how Python is
+installed. Every command above was run from a clean clone to produce the files
+in `results/final/`.
 
 To check your own tree, save it as a `.nwk` file in this folder and pass its
 name, for example `python -m src.main --validate my-tree.nwk`.
@@ -109,7 +136,13 @@ name, for example `python -m src.main --validate my-tree.nwk`.
 | `src/dfa_min.py` | DFA minimisation and distinguishability |
 | `src/nerode.py` | Myhill–Nerode equivalence classes |
 | `src/pumping.py` | Pumping-lemma argument for non-regularity |
+| `src/regex_nfa.py` | Regular-expression parser and Thompson's construction (eps-NFA) |
+| `src/subset.py` | Subset construction, the automaton-built lexer, NFA/DFA equivalence check |
+| `src/turing.py` | Turing-machine simulator, post-order traversal machine, RAM comparison |
+| `src/mast.py` | Two-tree maximum agreement subtree (Steel-Warnow DP, Hungarian matching), brute-force oracle |
 | `src/main.py` | Integrated pipeline: one entry point over every stage |
+
+`tools/benchmark.py` runs the four performance experiments of Chapter IV.
 
 The member who answers for each area is listed in section 8.
 
@@ -136,6 +169,10 @@ because the program disagreed; the program is fixed, or the reason the
 specification was wrong is logged.
 
 Counts by category are in `docs/dataset-requirements.md`.
+
+`data/comparison-expected.csv` holds the expected agreement-subtree size for
+each of the twelve comparison pairs, derived by hand from the rooted-tree
+specification before the comparison engine was written.
 
 ## 7. Reproducibility
 

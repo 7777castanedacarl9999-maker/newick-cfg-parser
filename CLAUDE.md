@@ -91,6 +91,9 @@ docs/                 grammar derivation, decision log, chapter drafts
 | `ambiguity.py` / `viz.py` | polytomy ambiguity, display | B |
 | `pda.py` / `cfg_to_pda.py` | automaton, simulation, construction | C |
 | `cyk.py` / `pumping.py` | preservation checks, non-regularity | C |
+| `regex_nfa.py` / `subset.py` | regex, Thompson, subset construction, automaton lexer | all |
+| `turing.py` | Turing machine traversal, halting bound, RAM comparison | all |
+| `mast.py` | two-tree MAST (DP + Hungarian), brute-force oracle | all |
 | `main.py` | integrated pipeline | all |
 
 ## Running the tests
@@ -115,9 +118,8 @@ then the PDA, then simplification, then CNF, then GNF.
 - `data/trees/real/` is empty. The requirements ask for 2–3 real-world Newick
   samples with a checked licence and an APA citation.
 - Tables 3.1, 3.2 and 3.3 are referenced in the paper but not yet built.
-- Expected results for the 12 comparison pairs are still to be derived by hand
-  (`docs/comparison-expected-results.md`). Chapter I fixes trees as **rooted**,
-  so rooted MAST is the right reading.
+- Comparison pairs: expected sizes are in `data/comparison-expected.csv`
+  (rooted, hard polytomies); all twelve pass.
 
 ## Conventions
 
