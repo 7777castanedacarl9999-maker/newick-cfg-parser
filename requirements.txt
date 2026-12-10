@@ -4,4 +4,4 @@
 # Add here ONLY packages used for plotting, timing or report generation,
 # and pin the version. Example:
 #
-# matplotlib==3.9.2   # performance charts in Chapter 4 only
+matplotlib==3.11.2   # tools/plot_benchmarks.py only (Chapter IV charts)
