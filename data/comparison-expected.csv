@@ -1,0 +1,13 @@
+Pair,Tree A,Tree B,What it tests,Common leaves,Expected MAST size,How it was derived
+COMP-01,data/trees/comparison/COMP-01A.nwk,data/trees/comparison/COMP-01B.nwk,Identical,2,2,Identical trees agree on every common leaf
+COMP-02,data/trees/comparison/COMP-02A.nwk,data/trees/comparison/COMP-02B.nwk,One swap,2,2,Child order is not topology; (A,B) and (B,A) are the same rooted tree
+COMP-03,data/trees/comparison/COMP-03A.nwk,data/trees/comparison/COMP-03B.nwk,Different arrangement,3,2,Clusters {A;B} and {B;C} conflict so all 3 leaves fail; any 2 leaves agree
+COMP-04,data/trees/comparison/COMP-04A.nwk,data/trees/comparison/COMP-04B.nwk,Different leaf sets,0,0,No leaf is shared so the agreement subtree is empty
+COMP-05,data/trees/comparison/COMP-05A.nwk,data/trees/comparison/COMP-05B.nwk,Differing resolution,4,2,Every 3-leaf restriction of A is resolved and of B is a star; hard polytomies do not agree with resolved triples
+COMP-06,data/trees/comparison/COMP-06A.nwk,data/trees/comparison/COMP-06B.nwk,"Same topology, different lengths",3,3,Branch lengths are ignored; topologies are identical
+COMP-07,data/trees/comparison/COMP-07A.nwk,data/trees/comparison/COMP-07B.nwk,Subset leaf set,2,2,Only {A;B} shared; any two leaves agree (handles-input check only)
+COMP-08,data/trees/comparison/COMP-08A.nwk,data/trees/comparison/COMP-08B.nwk,Partial leaf overlap,2,2,Only {B;C} shared; any two leaves agree (handles-input check only)
+COMP-09,data/trees/comparison/COMP-09A.nwk,data/trees/comparison/COMP-09B.nwk,Relocated subtree,5,3,{A;B;C;D;E} fails ({A;B;C} vs {A;B;D}); all five 4-subsets fail; {A;B;C} agrees
+COMP-10,data/trees/comparison/COMP-10A.nwk,data/trees/comparison/COMP-10B.nwk,"No agreement, same leaves",6,3,All 15 four-leaf subsets compared by restricted clusters and every one conflicts; {A;B;F} gives ((A;B);F) in both
+COMP-11,data/trees/comparison/COMP-11A.nwk,data/trees/comparison/COMP-11B.nwk,Internal labels differ,4,4,Internal labels are ignored; topologies are identical
+COMP-12,data/trees/comparison/COMP-12A.nwk,data/trees/comparison/COMP-12B.nwk,Balanced vs caterpillar,8,4,"Caterpillar triples are jk|i for i<j<k; at most one leaf from the left half (two would give ab|r) and at most {F;G;H} from the right, e.g. {A;F;G;H}"
