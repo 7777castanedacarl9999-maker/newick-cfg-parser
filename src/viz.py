@@ -64,8 +64,10 @@ def dfa_dot(dfa, title: str, labels: dict[str, str] | None = None) -> str:
 def nfa_dot(nfa, title: str, rankdir: str = "TB") -> str:
     from src.regex_nfa import EPS
 
-    lines = [f"digraph {_quote(title)} {{", f"  rankdir={rankdir}; node [shape=circle, fontname=Helvetica]; edge [fontname=Helvetica, fontsize=11];",
-             '  start [shape=point];', f"  start -> {nfa.start};"]
+    lines = [f"digraph {_quote(title)} {{", f"  rankdir={rankdir}; ranksep=0.2; nodesep=0.35;",
+             "  node [shape=circle, fontname=Helvetica, width=0.36, height=0.36, fixedsize=true, fontsize=11];",
+             "  edge [fontname=Helvetica, fontsize=10, arrowsize=0.6];",
+             '  start [shape=point, width=0.08, height=0.08];', f"  start -> {nfa.start};"]
     for state in sorted(nfa.states):
         shape = "doublecircle" if state in nfa.accepting else "circle"
         lines.append(f"  {state} [shape={shape}];")
