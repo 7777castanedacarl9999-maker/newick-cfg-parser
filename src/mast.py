@@ -466,7 +466,7 @@ def report(text_a: str, text_b: str, name_a: str = "A", name_b: str = "B") -> st
         f"    leaf set      : {{{', '.join(r.leaves)}}}",
         f"    agreement tree: {r.subtree}",
         f"    unmatched     : {{{', '.join(r.excluded)}}}  (common leaves left out)",
-        f"    table cells   : {r.table_cells}   Hungarian matchings: {r.matchings}",
+        f"    table cells   : {r.table_cells}   Hungarian runs (pairs not both binary): {r.matchings}",
     ]
     if len(r.common) <= 16:
         size, subset, examined = mast_bruteforce([tree_a, tree_b])

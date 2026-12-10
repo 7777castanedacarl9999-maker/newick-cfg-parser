@@ -16,7 +16,7 @@ Tree COMP-08B: (B,C,D);
     leaf set      : {B, C}
     agreement tree: (B,C);
     unmatched     : {}  (common leaves left out)
-    table cells   : 9   Hungarian matchings: 0
+    table cells   : 9   Hungarian runs (pairs not both binary): 0
 
 --- brute-force check (every leaf subset, exponential)
     size 2, subsets examined 1: agrees with the DP
