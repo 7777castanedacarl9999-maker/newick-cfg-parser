@@ -1,0 +1,15 @@
+digraph "parse tree" {
+  ordering=out; fontname=Helvetica; node [fontname=Helvetica, shape=box, style=rounded];
+  edge [arrowhead=none];
+  subgraph cluster_0 { label="TREE-V10: ((A:1.5,B:2.5)Node1:0.5,C:3.0)Root;"; color=grey;
+    n1 [label="Root", shape=box];
+    n2 [label="Node1\n:0.5", shape=box];
+    n3 [label="A\n:1.5", shape=ellipse];
+    n4 [label="B\n:2.5", shape=ellipse];
+    n5 [label="C\n:3.0", shape=ellipse];
+    n1 -> n2;
+    n1 -> n5;
+    n2 -> n3;
+    n2 -> n4;
+  }
+}

@@ -1,0 +1,18 @@
+Reduction INDEPENDENT-SET <=p k-TREE-MAST
+
+graph G: V = {a, b, c, d, e, f}
+         E = {{a,b}, {b,c}, {c,d}, {d,e}, {e,f}}
+
+constructed instance: 6 trees, 6 leaves each
+    T0  (a,b,c,d,e,f);
+    T1  ((a,b),c,d,e,f);
+    T2  ((b,c),a,d,e,f);
+    T3  ((c,d),a,b,e,f);
+    T4  ((d,e),a,b,c,f);
+    T5  ((e,f),a,b,c,d);
+
+maximum independent set : {a, c, e}  (alpha = 3)
+maximum agreement subtree: {a, c, e}  (size 3, 28 subsets examined)
+alpha(G) = MAST size     : yes
+
+random graphs (3-8 vertices, edge probability 0.35, seed 1972): 200 of 200 consistent with the claim

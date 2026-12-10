@@ -1,0 +1,7 @@
+digraph PDA {
+  rankdir=LR; node [shape=circle, fontname=Helvetica]; edge [fontname=Helvetica, fontsize=11];
+  start [shape=point];
+  start -> "q";
+  "q" [shape=circle];
+  "q" -> "q" [label="ε, Tree / Branch ;\nε, Branch / Subtree Length\nε, Subtree / Internal\nε, Subtree / Leaf\nε, Internal / ( BranchSet ) OptName\nε, Leaf / name\nε, BranchSet / Branch\nε, BranchSet / Branch , BranchSet\nε, OptName / name\nε, OptName / ε\nε, Length / : number\nε, Length / ε\n(, ( / ε\n), ) / ε\n,, , / ε\n:, : / ε\n;, ; / ε\nname, name / ε\nnumber, number / ε", fontsize=9];
+}

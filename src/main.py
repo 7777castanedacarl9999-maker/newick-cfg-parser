@@ -22,6 +22,8 @@ Final term:
     python -m src.main --compare    A.nwk B.nwk C.nwk                three trees: exhaustive search
     python -m src.main --turing     data/trees/valid/TREE-V03.nwk    Turing-machine post-order traversal
     python -m src.main --final      A.nwk B.nwk                      validate both, traverse, compare
+    python -m src.main --reduction                                   INDEPENDENT-SET <=p k-tree MAST
+    python -m src.main --viz        [folder]                         state diagrams and trees (Graphviz)
 
 Every stage writes to standard output, so a run can be captured for the
 paper. `--all` runs the stages that take a tree, in pipeline order, which is
@@ -377,6 +379,17 @@ def main(argv: list[str]) -> int:
             return run_turing(first or _require("a newick file"))
         if command == "--final":
             return run_final(rest)
+        if command == "--reduction":
+            from src.reduction import report as reduction_report
+
+            print(reduction_report())
+            return 0
+        if command == "--viz":
+            from src.viz import build_all
+
+            for path in build_all(first or "results/final/figures"):
+                print(path)
+            return 0
         if command == "--preserve":
             return run_preserve(int(first) if first else 5)
     except FileNotFoundError as exc:

@@ -1,0 +1,16 @@
+digraph TM {
+  rankdir=LR; node [shape=circle, fontname=Helvetica]; edge [fontname=Helvetica, fontsize=11];
+  start [shape=point];
+  start -> q0;
+  q_accept [shape=doublecircle];
+  q_reject [shape=doublecircle, style=dashed];
+  q0 -> q0 [label="(→(,R\nX→X,R\na→a,R"];
+  q0 -> q1 [label=")→X,L"];
+  q0 -> q2 [label="_→_,L"];
+  q1 -> q0 [label="(→X,R"];
+  q1 -> q1 [label="X→X,L\na→X,L"];
+  q1 -> q_reject [label="_→_,R"];
+  q2 -> q2 [label="X→X,L\na→X,L"];
+  q2 -> q_accept [label="_→_,R"];
+  q2 -> q_reject [label="(→(,R"];
+}

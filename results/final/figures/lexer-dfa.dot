@@ -1,0 +1,28 @@
+digraph "lexer DFA" {
+  rankdir=LR; node [shape=circle, fontname=Helvetica]; edge [fontname=Helvetica, fontsize=11];
+  start [shape=point];
+  start -> "M0";
+  "M0" [shape=circle, label="M0"];
+  "M1" [shape=doublecircle, label="M1\nSEMI"];
+  "M2" [shape=doublecircle, label="M2\nNUMBER"];
+  "M3" [shape=doublecircle, label="M3\nNUMBER"];
+  "M4" [shape=circle, label="M4"];
+  "M5" [shape=doublecircle, label="M5\nLPAREN"];
+  "M6" [shape=doublecircle, label="M6\nNAME"];
+  "M7" [shape=doublecircle, label="M7\nRPAREN"];
+  "M8" [shape=doublecircle, label="M8\nCOMMA"];
+  "M9" [shape=doublecircle, label="M9\nCOLON"];
+  "M0" -> "M1" [label=";"];
+  "M0" -> "M2" [label="0-9"];
+  "M0" -> "M5" [label="("];
+  "M0" -> "M6" [label="a-z A-Z - _"];
+  "M0" -> "M7" [label=")"];
+  "M0" -> "M8" [label=","];
+  "M0" -> "M9" [label=":"];
+  "M2" -> "M2" [label="0-9"];
+  "M2" -> "M4" [label="."];
+  "M2" -> "M6" [label="a-z A-Z - _"];
+  "M3" -> "M3" [label="0-9"];
+  "M4" -> "M3" [label="0-9"];
+  "M6" -> "M6" [label="0-9 a-z A-Z - _"];
+}
