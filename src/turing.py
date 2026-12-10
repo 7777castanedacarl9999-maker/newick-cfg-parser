@@ -222,6 +222,9 @@ def traverse(text: str, keep_trace: int = 0, max_steps: int = 10_000_000) -> tup
         if symbol == "(":
             stack.append(i)
             leaves_below[i] = []
+        elif symbol == ")":
+            if stack:
+                stack.pop()
         elif symbol == "a":
             for opener in stack:
                 leaves_below[opener].append(origin[i].text)

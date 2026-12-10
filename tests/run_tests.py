@@ -262,7 +262,7 @@ def run_final_checks(verbose: bool = False) -> tuple[int, int]:
     from src.mast import compare_text, mast_bruteforce
     from src.parser import is_valid, parse
     from src.subset import AutomatonLexer, equivalence_check
-    from src.turing import skeleton, traverse
+    from src.turing import ram_postorder, skeleton, traverse
 
     passed = failed = 0
     print("\nFinal-term checks")
@@ -298,8 +298,11 @@ def run_final_checks(verbose: bool = False) -> tuple[int, int]:
             continue
         run, order, _ = traverse(text)
         nodes = parse(text).size()
-        check(f"{path.stem:<18} Turing machine post-order", run.accepted and run.halted and len(order) == nodes,
-              f"accepted={run.accepted}, visits={len(order)}, nodes={nodes}")
+        ram_order, _ = ram_postorder(text)
+        check(f"{path.stem:<18} Turing machine post-order",
+              run.accepted and run.halted and len(order) == nodes and sorted(order) == sorted(ram_order),
+              f"accepted={run.accepted}, visits={len(order)}, nodes={nodes}, same nodes as RAM="
+              f"{sorted(order) == sorted(ram_order)}")
 
     # 3. On invalid trees the machine's verdict matches a bracket counter.
     for path in sorted((REPO_ROOT / "data" / "trees").glob("invalid/*.nwk")):

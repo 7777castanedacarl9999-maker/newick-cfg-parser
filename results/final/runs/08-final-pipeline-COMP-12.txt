@@ -98,7 +98,7 @@ tape word  : (((aa)(aa))((aa)(aa)))   (n = 22)
 --- result : ACCEPT in state q_accept after 148 steps (bound (n+2)^2 = 576)
     halted by the machine itself: yes
     visit order (post-order, children right to left):
-      B -> A -> node{A,B,C,D,E,F,G,H} -> D -> C -> node{C,D,E,F,G,H} -> node{A,B,C,D,E,F,G,H} -> F -> E -> node{E,F,G,H} -> H -> G -> node{G,H} -> node{E,F,G,H} -> node{A,B,C,D,E,F,G,H}
+      B -> A -> node{A,B} -> D -> C -> node{C,D} -> node{A,B,C,D} -> F -> E -> node{E,F} -> H -> G -> node{G,H} -> node{E,F,G,H} -> node{A,B,C,D,E,F,G,H}
     RAM traversal of the same tree: 59 unit operations
 
 ========================================================================
