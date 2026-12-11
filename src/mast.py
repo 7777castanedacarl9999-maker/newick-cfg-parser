@@ -354,7 +354,7 @@ def _on_deep_stack(function, *args):
     previous_stack = threading.stack_size()
     try:
         sys.setrecursionlimit(max(previous_limit, 200_000))
-        threading.stack_size(256 * 1024 * 1024)
+        threading.stack_size(255 * 1024 * 1024)
         worker = threading.Thread(target=run)
         worker.start()
         worker.join()
